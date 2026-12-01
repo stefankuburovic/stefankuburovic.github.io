@@ -1,0 +1,107 @@
+/* SBR UI — generated from tokens.json */
+:root, [data-theme="sbr"] {
+  --brand-primary: #005b42;
+  --brand-primary-strong: #00291e;
+  --brand-accent: #c1d812;
+  --brand-accent-2: #3dcd58;
+  --brand-accent-3: #009530;
+  --brand-highlight: #ef9ec5;
+  --primary: var(--brand-primary);
+  --primary-hover: var(--brand-primary-strong);
+  --accent: var(--brand-accent);
+  --accent-2: var(--brand-accent-2);
+  --accent-3: var(--brand-accent-3);
+  --surface: #ffffff;
+  --surface-subtle: #f8f9f4;
+  --surface-tint: #e6f4ea;
+  --surface-hover: #eef3ec;
+  --surface-selected: #fff4f4;
+  --surface-inverse: var(--brand-primary);
+  --surface-inverse-hover: #0b6a4f;
+  --text: #18201d;
+  --text-heading: var(--brand-primary);
+  --text-muted: #3d6e60;
+  --text-placeholder: #5f7a72;
+  --text-on-inverse: #ffffff;
+  --text-on-inverse-muted: #c9ded6;
+  --text-on-accent: var(--brand-primary-strong);
+  --link: var(--brand-accent-3);
+  --border: #005b4229;
+  --border-strong: #005b42a6;
+  --border-inverse: #ffffff26;
+  --focus: var(--brand-accent-3);
+  --success: #137333;
+  --success-bg: #e6f4ea;
+  --danger: #c5221f;
+  --danger-bg: #fdecec;
+  --warning: #8a5300;
+  --warning-bg: #fff4d6;
+  --info: #1a5fb4;
+  --info-bg: #e8f0fb;
+  --neutral: #55615c;
+  --neutral-bg: #eef0ef;
+  --overlay: #00291e8c;
+  --shadow-pop: 0 8px 24px rgba(0, 41, 30, 0.16);
+}
+[data-theme="blue"] {
+  --brand-primary: #0a3a7a;
+  --brand-primary-strong: #04203f;
+  --brand-accent: #5ec8f2;
+  --brand-accent-2: #2f9be0;
+  --brand-accent-3: #1468c2;
+  --brand-highlight: #f5b84a;
+  --primary: var(--brand-primary);
+  --primary-hover: var(--brand-primary-strong);
+  --accent: var(--brand-accent);
+  --accent-2: var(--brand-accent-2);
+  --accent-3: var(--brand-accent-3);
+  --surface-subtle: #f6f8fb;
+  --surface-tint: #e7f0fa;
+  --surface-hover: #edf2f8;
+  --surface-selected: #fff4f4;
+  --surface-inverse: var(--brand-primary);
+  --surface-inverse-hover: #164a8f;
+  --text: #141a22;
+  --text-heading: var(--brand-primary);
+  --text-muted: #4a5f78;
+  --text-placeholder: #5d6e82;
+  --text-on-inverse-muted: #c7d6ea;
+  --text-on-accent: var(--brand-primary-strong);
+  --link: var(--brand-accent-3);
+  --border: #0a3a7a29;
+  --border-strong: #0a3a7aa6;
+  --focus: var(--brand-accent-3);
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --radius: 0;
+  --radius-pill: 999px;
+  --control-h: 40px;
+  --control-h-lg: 48px;
+  --header-h: 64px;
+  --sidebar-w: 264px;
+  --content-max: 1280px;
+  --font-sans: "SBR Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "SBR Display Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+}
+.display { font-family: var(--font-display); font-size: 48px; line-height: 0.92; font-weight: 700; letter-spacing: -0.02em; }
+.h1 { font-family: var(--font-sans); font-size: 28px; line-height: 34px; font-weight: 700; }
+.h2 { font-family: var(--font-sans); font-size: 20px; line-height: 28px; font-weight: 700; }
+.h3 { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 700; }
+.body { font-family: var(--font-sans); font-size: 15px; line-height: 24px; font-weight: 400; }
+.body-strong { font-family: var(--font-sans); font-size: 15px; line-height: 24px; font-weight: 700; }
+.small { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 400; }
+.label { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: 0.08em; }
+.button { font-family: var(--font-sans); font-size: 13px; line-height: 16px; font-weight: 700; letter-spacing: 0.04em; }
+.num { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 500; }
+@font-face { font-family: "SBR Archivo"; src: url("fonts/Archivo-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "SBR Archivo"; src: url("fonts/Archivo-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "SBR Archivo"; src: url("fonts/Archivo-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "SBR Display Archivo"; src: url("fonts/Archivo-Condensed-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }

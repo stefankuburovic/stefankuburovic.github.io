@@ -287,3 +287,15 @@ body { margin: 0; font-family: var(--font-sans); font-size: 15px; line-height: 2
   .sbr-select option:disabled { color: var(--text-placeholder); cursor: default; background: none; }
   @media (prefers-reduced-motion: reduce) { .sbr-select::picker(select), .sbr-select::picker-icon { transition: none; } }
 }
+
+/* Dense tables: tighter cells for tables with many columns, so they fit a 1440px screen.
+   Long headers may wrap onto two lines. */
+table.sbr-table.sbr-table--dense th, table.sbr-table.sbr-table--dense td { padding-left: 8px; padding-right: 8px; }
+table.sbr-table.sbr-table--dense td .sbr-main, table.sbr-table.sbr-table--dense td .sbr-sub { max-width: 180px; }
+table.sbr-table.sbr-table--dense th:first-child, table.sbr-table.sbr-table--dense td:first-child { padding-left: 16px; }
+table.sbr-table.sbr-table--dense th:last-child, table.sbr-table.sbr-table--dense td:last-child { padding-right: 16px; }
+table.sbr-table.sbr-table--dense th { white-space: normal; vertical-align: bottom; letter-spacing: .05em; }
+/* A table wider than its card scrolls sideways; keep the scrollbar visible so the cut-off columns read as scrollable. */
+.sbr-table-wrap { scrollbar-width: thin; scrollbar-color: var(--border-strong) var(--surface-subtle); }
+/* Tab strips scroll sideways only (no stray vertical scrollbar from the active tab's border). */
+.sbr-tabs { overflow-y: hidden; }

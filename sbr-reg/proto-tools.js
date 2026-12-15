@@ -10,7 +10,7 @@
     'D-Pocetna': 'K-Dobrodosli',
     'D-Trke': 'K-Trke', 'D-Nova-trka': 'K-Trke', 'X-Uredi-trku': 'K-Trke',
     'D-Rezervacije': 'K-Rezervacije', 'X-Admin-Rezervacije': 'K-Rezervacije', 'X-Admin-Rezervacije-Usluge': 'K-Rezervacije',
-    'X-Nova-rezervacija-Admin': 'X-Nova-rezervacija',
+    'X-Nova-rezervacija-Admin': 'X-Nova-rezervacija', 'X-Rezervacija-Admin': 'X-Rezervacija',
     'D-Timovi': 'K-Kompanija', 'D-Tim': 'K-Kompanija', 'D-Nova-kompanija': 'K-Kompanija'
   };
   var TO_ADMIN = {
@@ -18,10 +18,11 @@
     'K-Trke': 'D-Trke',
     'K-Rezervacije': 'X-Admin-Rezervacije', 'K-Rezervacije-Brisanje': 'X-Admin-Rezervacije',
     'K-Nova-rezervacija': 'X-Nova-rezervacija-Admin', 'X-Nova-rezervacija': 'X-Nova-rezervacija-Admin',
+    'X-Rezervacija': 'X-Rezervacija-Admin', 'X-Rezervacija-Samo-usluge': 'X-Rezervacija-Admin',
     'K-Kompanija': 'D-Tim'
   };
   var ADMIN_ONLY = ['D-Uplate', 'D-Kuponi', 'D-Izgled', 'D-Korisnici'];
-  var KAPITEN_ONLY = ['K-Rezervacija', 'X-Rezervacija', 'X-Rezervacija-Samo-usluge', 'K-Ucesnici', 'K-Kolega', 'K-Profil', 'K-Obavestenja', 'K-Pomoc'];
+  var KAPITEN_ONLY = ['K-Rezervacija', 'K-Ucesnici', 'K-Kolega', 'K-Profil', 'K-Obavestenja', 'K-Pomoc'];
 
   var role = null;
   if (TO_KAPITEN[page] || ADMIN_ONLY.indexOf(page) >= 0) role = 'admin';

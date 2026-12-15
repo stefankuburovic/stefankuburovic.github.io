@@ -1,5 +1,6 @@
 // Prototype-only tools. They exist only in the HTML prototype, not in the design canvas.
-// 1. A role switcher on the app screens: it opens the same screen as the other role sees it.
+// 1. On every screen but the map, a link back to the map; on the app screens also a role switcher,
+//    which opens the same screen as the other role sees it.
 // 2. On the screen map (Main), a status chip on each screen card. The chosen status is kept in localStorage.
 (function () {
   var page = decodeURIComponent(location.pathname.split('/').pop() || 'Main.dc.html').replace(/\.dc\.html$/, '');
@@ -29,6 +30,10 @@
   var css =
     '.proto-role{position:fixed;right:16px;bottom:16px;z-index:2147483000;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 14px;' +
     'background:var(--surface,#fff);border:1px solid var(--border-strong,#005b42a6);box-shadow:0 6px 24px rgba(0,41,30,.18);font:600 13px/16px var(--font-sans,Arial,sans-serif);color:var(--text-heading,#005b42)}' +
+    '.proto-role__home{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 4px;color:inherit;text-decoration:none}' +
+    '.proto-role__home:hover{color:var(--primary,#009530);text-decoration:underline}' +
+    '.proto-role__home:focus-visible{outline:2px solid var(--focus,#3dcd58);outline-offset:1px}' +
+    '.proto-role__sep{width:1px;align-self:stretch;margin:2px 4px;background:var(--border,#005b4229)}' +
     '.proto-role select{min-height:32px;padding:4px 28px 4px 10px;border:1px solid var(--border,#005b4229);background:var(--surface,#fff);font:inherit;color:inherit;cursor:pointer}' +
     '.proto-role select:focus-visible{outline:2px solid var(--focus,#3dcd58);outline-offset:1px}' +
     'body.proto-has-role{padding-bottom:72px}' +
@@ -62,23 +67,27 @@
     var s = document.createElement('style'); s.id = 'proto-tools-css'; s.textContent = css; document.head.appendChild(s);
   }
 
-  function roleSwitcher() {
-    if (!role || document.querySelector('.proto-role')) return;
+  // On every screen but the map: a link back to the map, and on app screens the role switcher.
+  function toolbar() {
+    if (page === 'Main' || document.querySelector('.proto-role')) return;
     var box = document.createElement('div');
     box.className = 'proto-role';
-    var toAdmin = role === 'admin' ? page : TO_ADMIN[page];
-    var toKap = role === 'kapiten' ? page : TO_KAPITEN[page];
-    box.innerHTML = '<label for="proto-role-sel">Rola</label><select id="proto-role-sel">' +
-      '<option value="admin"' + (toAdmin ? '' : ' disabled') + '>Admin' + (toAdmin ? '' : ' (nema ovaj ekran)') + '</option>' +
-      '<option value="kapiten"' + (toKap ? '' : ' disabled') + '>Kapiten' + (toKap ? '' : ' (nema ovaj ekran)') + '</option></select>';
-    var sel = box.querySelector('select');
-    sel.value = role;
-    sel.addEventListener('change', function () {
-      var to = sel.value === 'admin' ? toAdmin : toKap;
-      if (to && to !== page) location.href = to + '.dc.html';
-    });
+    box.innerHTML = '<a class="proto-role__home" href="Main.dc.html"><span aria-hidden="true">←</span>Mapa ekrana</a>';
+    if (role) {
+      var toAdmin = role === 'admin' ? page : TO_ADMIN[page];
+      var toKap = role === 'kapiten' ? page : TO_KAPITEN[page];
+      box.innerHTML += '<span class="proto-role__sep" aria-hidden="true"></span><label for="proto-role-sel">Rola</label><select id="proto-role-sel">' +
+        '<option value="admin"' + (toAdmin ? '' : ' disabled') + '>Admin' + (toAdmin ? '' : ' (nema ovaj ekran)') + '</option>' +
+        '<option value="kapiten"' + (toKap ? '' : ' disabled') + '>Kapiten' + (toKap ? '' : ' (nema ovaj ekran)') + '</option></select>';
+      var sel = box.querySelector('select');
+      sel.value = role;
+      sel.addEventListener('change', function () {
+        var to = sel.value === 'admin' ? toAdmin : toKap;
+        if (to && to !== page) location.href = to + '.dc.html';
+      });
+    }
     document.body.appendChild(box);
-    // Room below the content, so the switcher never covers the last row.
+    // Room below the content, so the toolbar never covers the last row.
     document.body.classList.add('proto-has-role');
   }
 
@@ -140,7 +149,7 @@
     });
   }
 
-  function ensure() { if (!document.body) return; addStyle(); roleSwitcher(); if (page === 'Main') statusChips(); }
+  function ensure() { if (!document.body) return; addStyle(); toolbar(); if (page === 'Main') statusChips(); }
   document.addEventListener('click', function (e) { if (!e.target.closest('.proto-st')) closeMenus(null); });
   // The runtime renders the screen after this script runs, and may render it again.
   var queued = false;

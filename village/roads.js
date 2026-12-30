@@ -17,10 +17,10 @@ export const houses = [
   { stop: 'plugins', name: 'WebStorm', x: -33.8, floors: 2, prop: 'plug', wall: 0xf3cdb8, roof: 0x5a4a7a },
   { stop: 'plugins', name: 'GitHub Action', x: -37.7, floors: 1, prop: 'lights', wall: 0xd9e8c4, roof: 0x3a4147, tall: true },
   { stop: 'parohija', name: 'Моја Парохија', x: -46.2, floors: 2, prop: 'app', wall: 0xf3cdb8, roof: 0x7b1e2b },
-  { stop: 'packages', name: 'ng-toast', x: -70.6, floors: 2, prop: 'toast', wall: 0xfff6e6, roof: 0xb5602f, tall: true },
+  { stop: 'packages', name: 'ng-signal-toast', x: -70.6, floors: 2, prop: 'toast', wall: 0xfff6e6, roof: 0xb5602f, tall: true },
   { stop: 'packages', name: 'ng-signal-select', x: -74.4, floors: 1, prop: 'mast', wall: 0xc9e0e8, roof: 0xc4492f },
-  { stop: 'packages', name: 'ng-number-input', x: -78.2, floors: 1, prop: 'digits', wall: 0xf3e0a0, roof: 0x3f6f7c, tall: true },
-  { stop: 'packages', name: 'ng-tel-input', x: -82, floors: 1, prop: 'phone', wall: 0xd9e8c4, roof: 0x7a4a3a },
+  { stop: 'packages', name: 'ng-number-field', x: -78.2, floors: 1, prop: 'digits', wall: 0xf3e0a0, roof: 0x3f6f7c, tall: true },
+  { stop: 'packages', name: 'ng-phone-input', x: -82, floors: 1, prop: 'phone', wall: 0xd9e8c4, roof: 0x7a4a3a },
 ].map(h => ({ w: 2.9, ...h, H: h.floors * 1.5 + (h.floors === 1 ? 0.75 : 0.2), rise: h.tall ? 1.5 : 1.15 }));
 export const CHURCH = -56.6, SCREEN = [-10.6, 7.6], BOARDS = { parohija: -51.2, crkva: -62.2 };
 

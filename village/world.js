@@ -13,7 +13,7 @@ import { buildPeople } from './people.js';
 import { buildTrim } from './trim.js';
 import { createRoam } from './roam.js';
 
-const spots = { family: [-7.3, 2.75, 2.6], village: [-10.2, 3, 1.8], dog: [-5.3, 0.95, 3.6], music: [-1.3, 3.7, 2], gym: [-0.6, 1.4, 5.3], work: [3.2, 1.75, 3], fantasy: [3.4, 2.5, -3], basketball: [8, 4.6, 0.6], faith: [8.5, 10.4, -11] };
+const spots = { family: [-7.5, 2.75, 2.6], village: [-10.2, 3, 1.8], dog: [-5.3, 0.95, 3.6], music: [-1.3, 3.7, 2], gym: [-0.6, 1.4, 5.3], work: [3.2, 1.75, 3], fantasy: [3.4, 2.5, -3], basketball: [8, 4.6, 0.6], faith: [8.5, 10.4, -11] };
 
 export async function createWorld(canvas, { step = async () => {}, onPick, onFrame, onDrag, level, bins, still, trip, order, season, fixed }) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); renderer.toneMapping = T.NeutralToneMapping; const rich = innerWidth > 820 && !matchMedia('(pointer: coarse)').matches;
@@ -119,8 +119,8 @@ export async function createWorld(canvas, { step = async () => {}, onPick, onFra
   function aim() {
     if (roam.on) return roam.aim(eyeTo, lookTo);
     if (focus) {
-      const f = places[focus], { x, z } = f.at, narrow = W < 821, tall = f.h != null, big = focus === 'faith' || focus === 'basketball', d = (tall ? 13 + f.h * 1.7 : big ? 15 : focus === 'dog' ? 4.6 : focus === 'family' ? 8.6 : 9) * max(1, 0.8 / camera.aspect), side = narrow ? 0 : d * tan * camera.aspect * 0.36;
-      const cy = tall ? -7 + (f.h + 1.6) * 0.5 : f.y * (focus === 'faith' ? 0.72 : 0.45); lookTo.set(x - side, cy + (narrow ? -d * 0.07 : 0.2), z); eyeTo.set(x - side + 1, lookTo.y + d * 0.2, z + d); return;
+      const f = places[focus], { x, z } = f.at, narrow = W < 821, tall = f.h != null, big = focus === 'faith' || focus === 'basketball', d = (tall ? 13 + f.h * 1.7 : big ? 15 : focus === 'dog' ? 4.6 : focus === 'family' ? (narrow ? 8.4 : 6.6) : 9) * max(1, 0.8 / camera.aspect), side = narrow ? 0 : d * tan * camera.aspect * 0.36;
+      const cy = tall ? -7 + (f.h + 1.6) * 0.5 : f.y * (focus === 'faith' ? 0.72 : focus === 'family' ? 0.3 : 0.45); lookTo.set(x - side, cy + (narrow ? -d * 0.07 : 0.2), z); eyeTo.set(x - side + 1, lookTo.y + d * 0.2, z + d); return;
     }
     const u = trip(), i = min(order.length - 2, Math.floor(u)), a = order[i], b = order[i + 1], road = a.slice(0, 3) === b.slice(0, 3) && /^(gh|li)-/.test(a); let k = u - i;
     k = still ? Math.round(k) : road ? k * 0.5 + smooth(0.1, 0.9, k) * 0.5 : smooth(0.2, 0.8, k); stand(a, A); stand(b, B); blend(eyeTo, lookTo, A, B, k, TOUR.test(a) && TOUR.test(b));

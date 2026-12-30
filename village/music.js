@@ -1,42 +1,25 @@
-// Placeholder track: a plucked-string loop computed in the browser (Karplus-Strong).
-// To use a real song, replace buildLoop() with fetch + decodeAudioData; the analyser stays.
-let ctx, gain, source, analyser, bins;
-const chords = [[45, 52, 57, 60, 64], [41, 48, 57, 60, 65], [48, 55, 60, 64, 67], [43, 50, 59, 62, 67]];
-const pattern = [0, 2, 3, 4, 3, 2, 1, 3];
-
-function buildLoop(ctx) {
-  const rate = ctx.sampleRate, step = 60 / 88 / 2, count = chords.length * 2 * pattern.length;
-  const length = Math.round(step * count * rate), buffer = ctx.createBuffer(1, length, rate), out = buffer.getChannelData(0);
-  for (let n = 0; n < count; n++) {
-    const chord = chords[Math.floor(n / (pattern.length * 2))], midi = chord[pattern[n % pattern.length]];
-    const period = Math.round(rate / (440 * 2 ** ((midi - 69) / 12)));
-    const string = Float32Array.from({ length: period }, () => Math.random() * 2 - 1);
-    for (let i = period - 1; i > 0; i--) string[i] = (string[i] + string[i - 1]) / 2;
-    const start = Math.round(n * step * rate), loud = n % 8 === 0 ? 0.42 : 0.26;
-    for (let i = 0, p = 0; i < rate * 2.4; i++) {
-      const next = (p + 1) % period, v = string[p];
-      string[p] = (v + string[next]) * 0.498;
-      out[(start + i) % length] += v * loud * Math.min(1, (rate * 2.4 - i) / (rate * 0.3));
-      p = next;
-    }
-  }
-  return buffer;
-}
+// Stefan's own song. It streams from an <audio> element, so nothing is loaded before the first press of play.
+export const song = { title: 'Little Gold', file: 'little-gold.mp3', length: 199 };
+let ctx, analyser, bins, audio;
 
 export const music = {
-  playing: false,
-  async toggle() {
-    if (!ctx) {
-      ctx = new AudioContext();
-      analyser = ctx.createAnalyser(); analyser.fftSize = 512; analyser.smoothingTimeConstant = 0.75;
-      bins = new Uint8Array(analyser.frequencyBinCount);
-      gain = ctx.createGain(); gain.gain.value = 0.7;
-      source = ctx.createBufferSource(); source.buffer = buildLoop(ctx); source.loop = true;
-      source.connect(analyser).connect(gain).connect(ctx.destination); source.start();
-      await ctx.resume(); this.playing = true;
-    } else if (this.playing) { this.playing = false; await ctx.suspend(); }
-    else { await ctx.resume(); this.playing = true; }
+  playing: false, onchange() {}, ontime() {},
+  get time() { return audio?.currentTime ?? 0; },
+  /** Builds the player on the first press: browsers allow sound only from there. */
+  open() {
+    if (audio) return;
+    audio = new Audio(new URL(song.file, import.meta.url)); audio.preload = 'metadata';
+    ctx = new AudioContext(); analyser = ctx.createAnalyser(); analyser.fftSize = 512; analyser.smoothingTimeConstant = 0.75; analyser.minDecibels = -82; analyser.maxDecibels = -20;
+    bins = new Uint8Array(analyser.frequencyBinCount); const gain = ctx.createGain(); gain.gain.value = 0.7;
+    ctx.createMediaElementSource(audio).connect(analyser).connect(gain).connect(ctx.destination);
+    const set = on => { this.playing = on; this.onchange(); };
+    audio.onplay = () => set(true); audio.onpause = () => set(false); audio.onended = () => { audio.currentTime = 0; set(false); }; audio.ontimeupdate = () => this.ontime();
   },
+  async toggle() {
+    this.open(); if (this.playing) return audio.pause();
+    ctx.resume(); await audio.play().catch(error => { console.error(error); this.playing = false; this.onchange(); });
+  },
+  seek(t) { this.open(); audio.currentTime = t; this.ontime(); },
   bins() { if (!this.playing) return null; analyser.getByteFrequencyData(bins); return bins; },
   /** Loudness of the low and high part of the track, each 0 to 1. */
   level() {

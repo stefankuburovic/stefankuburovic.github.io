@@ -79,3 +79,7 @@ html.roam{overflow:hidden}.roam #scene{touch-action:none}.roam #line{display:non
 .loading #load{opacity:1;visibility:visible;transition:none}.loading body{overflow:hidden}.loading :is(header,main,#view){visibility:hidden}.loading .stop.now{visibility:hidden!important}
 @media(prefers-reduced-motion:reduce){#load,#load .w{transition:none}}
 .deep #village :is(h1,p){text-shadow:0 0 3px light-dark(rgba(255,255,255,.75),rgba(8,26,34,.8)),0 0 14px light-dark(rgba(255,255,255,.85),rgba(8,26,34,.9))}
+
+.song{display:flex;align-items:center;gap:12px;margin:12px 0}.song img{border-radius:10px;flex:none}.song div{flex:1;min-width:0;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px}.song b{grid-column:1/-1;font-size:18px}.song input{width:100%;min-width:0;height:28px;margin:0;accent-color:var(--sun)}#time{font-size:15px;font-variant-numeric:tabular-nums}#tools #hush{background:var(--sun);color:#2b1230}#tools #hush[hidden]{display:none}
+.stop .song img{width:64px;height:64px;margin:0}#tools button{white-space:nowrap}html:not(.roam)[data-here=songs] #tools #hush{display:none}
+@media(max-width:820px){#hush:not([hidden])~#whole{display:none}}

@@ -33,7 +33,7 @@
   <canvas id="scene" aria-hidden="true"></canvas>
   <div id="spots"></div>
   <div id="map"></div>
-  <div id="tools"><button id="free" type="button"></button><button id="whole" type="button"></button><span class="only"><button id="zin" type="button">+</button><button id="zout" type="button">−</button><button id="left" type="button">↺</button><button id="right" type="button">↻</button></span></div>
+  <div id="tools"><button id="hush" class="play" type="button" hidden></button><button id="free" type="button"></button><button id="whole" type="button"></button><span class="only"><button id="zin" type="button">+</button><button id="zout" type="button">−</button><button id="left" type="button">↺</button><button id="right" type="button">↻</button></span></div>
   <p id="how"><i class="en">Drag or use the arrow keys to move, right-drag to turn, scroll to zoom. Click a place to open it.</i><i class="sr" lang="sr">Помераш се стрелицама или мишем, десним тастером окрећеш, точкићем зумираш. Кликни на место да га отвориш.</i></p>
   <p id="touch"><i class="en">Drag to move. Two fingers zoom and turn. Tap a place to open it.</i><i class="sr" lang="sr">Превуци за кретање. Са два прста зумираш и окрећеш. Додирни место да га отвориш.</i></p>
   <div id="line" aria-hidden="true"><b></b></div>
@@ -70,7 +70,8 @@
 <div id="li"><h2 class="flat"><i class="en">LinkedIn road</i><i class="sr" lang="sr">LinkedIn пут</i></h2></div>
 <section id="songs" class="stop"><h2><i class="en">I also write songs</i><i class="sr" lang="sr">Правим и песме</i></h2>
       <p><i class="en">I sing and play guitar, and I make songs with Suno. When one plays, the village moves with it.</i><i class="sr" lang="sr">Певам и свирам гитару, а песме правим уз Suno. Кад нека свира, село се помера са њом.</i></p>
-    <button class="btn play" type="button" aria-pressed="false"></button><p class="small"><i class="en">A short guitar loop for now. My own songs are on the way.</i><i class="sr" lang="sr">За сада кратка гитарска петља. Моје песме стижу.</i></p></section>
+    <div class="song"><img src="village/little-gold.jpg" width="64" height="64" alt="" loading="lazy"><div><b lang="en">Little Gold</b><input id="seek" type="range" min="0" max="199" step="1" value="0"><span id="time"></span></div></div>
+    <button class="btn play" type="button" aria-pressed="false"></button></section>
 <section id="about" class="stop"><h2><i class="en">Husband, father of two, and owner of one dog</i><i class="sr" lang="sr">Муж, отац двоје деце и власник једног пса</i></h2><p><i class="en">I am deeply religious. I have lived in a village, and I now work remotely from Serbia with teams in Germany.</i><i class="sr" lang="sr">Дубоко сам религијски оријентисан. Живео сам на селу, а сада из Србије радим на даљину са тимовима у Немачкој.</i></p>
       <p><i class="en">I sing, play guitar and love basketball. I used to lift weights. I also play Fantasy Premier League, without success, so please judge me by my Angular upgrades.</i><i class="sr" lang="sr">Певам, свирам гитару и волим кошарку. Некад сам дизао тегове. Играм и Fantasy Premier League, неуспешно, па те молим да ме цениш по Angular надоградњама.</i></p>
       <p><i class="en">At work I write down why every decision was made, so your team owns the result after I move on.</i><i class="sr" lang="sr">На послу записујем зашто је свака одлука донета, да резултат остане твом тиму и кад пређем на други пројекат.</i></p></section>

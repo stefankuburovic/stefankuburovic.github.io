@@ -1,12 +1,12 @@
-import { music } from './music.js';
+import { music, song } from './music.js';
 import { stories, repos, stops, extras } from './data.js';
 import { did } from './did.js';
 import { seasonOf } from './season-name.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], root = document.documentElement;
 const ui = {
-  en: { play: 'Play music', pause: 'Pause music', prev: 'Previous', next: 'Next', close: 'Back to the village', lang: 'Српски', flat: 'Text', deep: '3D', roam: 'Free roam', whole: 'See it all', tour: 'Back to the tour', zin: 'Zoom in', zout: 'Zoom out', left: 'Turn left', right: 'Turn right' },
-  sr: { play: 'Пусти музику', pause: 'Заустави музику', prev: 'Претходно', next: 'Следеће', close: 'Назад у село', lang: 'English', flat: 'Текст', deep: '3D', roam: 'Слободно кретање', whole: 'Види све', tour: 'Назад на обилазак', zin: 'Приближи', zout: 'Удаљи', left: 'Окрени лево', right: 'Окрени десно' },
+  en: { seek: 'Position in the song', play: 'Play music', pause: 'Pause music', prev: 'Previous', next: 'Next', close: 'Back to the village', lang: 'Српски', flat: 'Text', deep: '3D', roam: 'Free roam', whole: 'See it all', tour: 'Back to the tour', zin: 'Zoom in', zout: 'Zoom out', left: 'Turn left', right: 'Turn right' },
+  sr: { seek: 'Место у песми', play: 'Пусти музику', pause: 'Заустави музику', prev: 'Претходно', next: 'Следеће', close: 'Назад у село', lang: 'English', flat: 'Текст', deep: '3D', roam: 'Слободно кретање', whole: 'Види све', tour: 'Назад на обилазак', zin: 'Приближи', zout: 'Удаљи', left: 'Окрени лево', right: 'Окрени десно' },
 };
 const both = (en, sr) => en === sr ? en : `<i class="en">${en}</i><i class="sr" lang="sr">${sr}</i>`, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const links = list => list.length ? `<p class="links">${list.map(([t, u]) => `<a href="${u}">${Array.isArray(t) ? both(...t) : t}</a>`).join('')}</p>` : '';
@@ -40,6 +40,7 @@ const spot = Object.fromEntries(ids.map(id => [id, $('#spot-' + id)]));
 function paint() {
   const t = ui[lang]; root.lang = root.dataset.l = lang; $('#lang').textContent = t.lang; $('#lang').lang = lang === 'en' ? 'sr' : 'en'; $('#flat').textContent = flat ? t.deep : t.flat; $('#flat').hidden = !world && !flat;
   for (const b of $$('.play')) { b.textContent = music.playing ? t.pause : t.play; b.setAttribute('aria-pressed', music.playing); }
+  $('#hush').hidden = !music.playing; $('#seek').setAttribute('aria-label', t.seek); clock();
   for (const k of ['prev', 'next', 'close']) $('#' + k).textContent = t[k];
   for (const id of ids) { spot[id].w = 0; spot[id].firstChild.textContent = names[id][lang][0]; spot[id].setAttribute('aria-pressed', id === open); }
   root.dataset.season = season; $('#free').textContent = roaming ? t.tour : t.roam; $('#whole').textContent = t.whole; for (const k of ['zin', 'zout', 'left', 'right']) { $('#' + k).title = t[k]; $('#' + k).setAttribute('aria-label', t[k]); }
@@ -70,13 +71,16 @@ addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (open) $('
 let pressed = -1e4; for (const k of ['wheel', 'touchstart', 'pointerdown']) addEventListener(k, () => aimed = null, { passive: true, capture: true });
 addEventListener('keydown', e => {
   if (/^(Page|Home|End| )/.test(e.key)) aimed = null;
+  if (e.target.id === 'seek') return;
   const way = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!way || flat || !world || roaming || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
   const card = $('.stop.now.all'); if (card && /Up|Down/.test(e.key)) { e.preventDefault(); card.scrollBy(0, way * 60); return; }
   e.preventDefault(); if (open) return step(way); const now = performance.now(); if (e.repeat && now - pressed < 420) return;
   pressed = now; go(order[Math.max(0, Math.min(order.length - 1, (aimed ?? order.indexOf(here)) + way))], true);
 });
 for (const id of ids) spot[id].onclick = () => pick(id);
-for (const b of $$('.play')) b.onclick = async () => { await music.toggle(); paint(); };
+for (const b of $$('.play')) b.onclick = () => music.toggle();
+function clock() { const t = Math.floor(music.time), f = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; $('#seek').value = t; $('#seek').setAttribute('aria-valuetext', f(t)); $('#time').textContent = `${f(t)} / ${f(song.length)}`; }
+music.onchange = paint; music.ontime = clock; $('#seek').oninput = e => music.seek(+e.target.value);
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"],[data-go]'); if (!a) return; e.preventDefault(); go(a.dataset.go ?? a.hash.slice(1)); });
 for (const b of $$('.more')) b.onclick = () => fold(b.parentNode, !b.parentNode.classList.contains('all'));
 $('#flat').onclick = async () => { if (roaming) free(false); const at = flat ? $$('.stop').filter(e => e.offsetHeight && e.getBoundingClientRect().top < 120).at(-1)?.id : here; flat = !flat; keep('flat', flat ? '1' : '0'); if (!flat && !world) await build(); mode(); if (at) go(at); root.classList.remove('loading'); };

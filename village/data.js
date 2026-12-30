@@ -29,7 +29,7 @@ export const stories = {
   music: { en: ['Music', 'I love to sing and I play guitar. Press play and watch the village join in.'], sr: ['Музика', 'Волим да певам и свирам гитару. Пусти музику и гледај како се село придружује.'] },
   family: { en: ['Family', 'A wife and two boys. The washing line is an accurate count.'], sr: ['Породица', 'Жена и два дечака. Конопац за веш је тачан попис.'] },
   dog: { en: ['The dog', 'Reviews nothing, approves everything.'], sr: ['Пас', 'Ништа не прегледа, све одобрава.'] },
-  faith: { en: ['Faith', 'I am deeply religious. The church stands above everything else here, and that is on purpose.'], sr: ['Вера', 'Дубоко сам религијски оријентисан. Црква овде стоји изнад свега осталог, и то намерно.'] },
+  faith: { en: ['Faith', 'I am an Orthodox Christian and a chanter at the Church of St. Nektarios. Before that I chanted at the Voždovac church, where I learned it with the help of Father Aleksandar.'], sr: ['Вера', 'Православни сам хришћанин и појац у цркви Светог Нектарија. Пре тога сам појао у Вождовачкој цркви, где сам појање и учио, уз помоћ оца Александра.'] },
   basketball: { en: ['Basketball', 'I love this game. The ball here never stops bouncing.'], sr: ['Кошарка', 'Волим ову игру. Лопта овде никад не престаје да скаче.'] },
   fantasy: { en: ['Fantasy football', 'I play Fantasy Premier League, unsuccessfully. Notice where the ball is.'], sr: ['Фантази', 'Играм Fantasy Premier League, неуспешно. Обрати пажњу где је лопта.'] },
   gym: { en: ['Weights', 'I used to lift. These days I lift Angular versions.'], sr: ['Тегови', 'Некад сам дизао тегове. Сада дижем верзије Angular-а.'] },

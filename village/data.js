@@ -27,7 +27,7 @@ export const stops = [
 export const stories = {
   work: { en: ['Work', 'The laptop shows a real ng-checkup score. I can run the same check on your Angular app, for free.'], sr: ['Посао', 'На лаптопу је прави ng-checkup резултат. Исти преглед могу бесплатно да урадим и за твоју Angular апликацију.'] },
   music: { en: ['Music', 'I love to sing and I play guitar. Press play and watch the village join in.'], sr: ['Музика', 'Волим да певам и свирам гитару. Пусти музику и гледај како се село придружује.'] },
-  family: { en: ['Family', 'A wife and two children. The washing line is an accurate count.'], sr: ['Породица', 'Жена и двоје деце. Конопац за веш је тачан попис.'] },
+  family: { en: ['Family', 'A wife and two boys. The washing line is an accurate count.'], sr: ['Породица', 'Жена и два дечака. Конопац за веш је тачан попис.'] },
   dog: { en: ['The dog', 'Reviews nothing, approves everything.'], sr: ['Пас', 'Ништа не прегледа, све одобрава.'] },
   faith: { en: ['Faith', 'I am deeply religious. The church stands above everything else here, and that is on purpose.'], sr: ['Вера', 'Дубоко сам религијски оријентисан. Црква овде стоји изнад свега осталог, и то намерно.'] },
   basketball: { en: ['Basketball', 'I love this game. The ball here never stops bouncing.'], sr: ['Кошарка', 'Волим ову игру. Лопта овде никад не престаје да скаче.'] },

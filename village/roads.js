@@ -41,9 +41,11 @@ export function buildRoads(kit) {
   for (const x of lamps) kit.lampPost(x, ROAD_Z - 1.75); for (let i = 0; i < stops.length; i++) kit.lampPost(stopX(i) + GAP / 2, ROAD_Z - 1.75);
 
   // Signpost at the crossroads
-  const sign = place('cross', 0, ROAD_Z - 2.6); add(cyl(0.11, 0.14, 4.4, 8), 0x8a5c38, 0, 2.2, 0); add(cone(0.2, 0.25, 8), 0x6d3f2a, 0, 4.5, 0); for (let i = 0; i < 7; i++) add(rough(ball(0.26, 1), 0.12), 0xa4a69c, cos(i * 0.9) * 0.36, 0.08, sin(i * 0.9) * 0.36);
+  const sign = out.sign = place('cross', 0, ROAD_Z - 2.6); out.taps = []; add(cyl(0.11, 0.14, 4.4, 8), 0x8a5c38, 0, 2.2, 0); add(cone(0.2, 0.25, 8), 0x6d3f2a, 0, 4.5, 0); for (let i = 0; i < 7; i++) add(rough(ball(0.26, 1), 0.12), 0xa4a69c, cos(i * 0.9) * 0.36, 0.08, sin(i * 0.9) * 0.36);
   const arm = (s, y, bg, text) => { add(box(2.3, 0.58, 0.09), bg, s * 1.2, y, 0.12); add(cyl(0.41, 0.41, 0.09, 3), bg, s * 2.44, y, 0.12, [PI / 2, s > 0 ? PI / 2 : -PI / 2, 0]); kit.board(text, 2.1, 0.5, { bg: '#' + bg.toString(16).padStart(6, '0'), fg: '#ffffff', x: s * 1.24, y, z: 0.175, size: 0.7 }); };
   arm(-1, 3.75, 0x24292f, 'GitHub'); arm(1, 3.05, 0x0a66c2, 'LinkedIn'); add(box(1.5, 0.42, 0.08), 0x8a5c38, 0, 2.3, 0.12); kit.board('Село · Village', 1.4, 0.36, { bg: '#8a5c38', y: 2.3, z: 0.17 });
+  // Each board leads where it says. The boxes are not drawn; they make the targets big enough for a finger.
+  for (const [to, x, y, w, h] of [['gh', -1.45, 3.75, 2.8, 0.8], ['li', 1.45, 3.05, 2.8, 0.8], ['village', 0, 2.3, 1.7, 0.62]]) { const tap = kit.live(add(box(w, h, 0.4), new T.MeshBasicMaterial({ colorWrite: false, depthWrite: false }), x, y, 0.15)); tap.castShadow = tap.receiveShadow = false; Object.assign(tap.userData, { flat: true, to }); out.taps.push(tap); }
 
   // GitHub road: three quarters, each on its own paving and behind its own gate
   const props = {

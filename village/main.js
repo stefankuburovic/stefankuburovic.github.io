@@ -64,6 +64,8 @@ $('#free').onclick = () => free(!roaming); $('#whole').onclick = () => { free(tr
 $('#zin').onclick = () => world.roam.zoom(0.7); $('#zout').onclick = () => world.roam.zoom(1.45); $('#left').onclick = () => world.roam.turn(-0.5, 0); $('#right').onclick = () => world.roam.turn(0.5, 0);
 function pick(id) { if (roaming) { if (order.includes(id) && id !== 'cross') { if (open) show(null); stopCard(id === 'village' ? null : id); world.roam.fly(id); } else if (stories[id]) show(id); else { if (open) show(null); stopCard(null); } return; } if (stories[id]) { if (here === 'village') show(id === open ? null : id); } else if (order.includes(id)) go(id, true); else if (!id && open) show(null); }
 const step = n => show(storyIds[(storyIds.indexOf(open) + n + storyIds.length) % storyIds.length]);
+// Santa is found: the keys belong to the dialog until it closes
+$('#found').addEventListener('keydown', e => e.stopPropagation()); $('#found').addEventListener('click', e => { if (e.target.id === 'found') e.target.close(); });
 $('#lang').onclick = () => { lang = lang === 'en' ? 'sr' : 'en'; keep('lang', lang); paint(); };
 $('#prev').onclick = () => step(-1); $('#next').onclick = () => step(1); $('#close').onclick = () => { const was = open; show(null); spot[was]?.focus(); };
 addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (open) $('#close').click(); else if (roaming) here ? stopCard(null) : free(false); });
@@ -113,7 +115,8 @@ async function build() {
     await Promise.race([document.fonts.load('800 40px "Alegreya Sans"', 'GitHub Село'), new Promise(r => setTimeout(r, 1500))]).catch(() => {});
     await glow(0.16); root.classList.add('deep'); const { createWorld } = await import('./world.js'); await glow(0.32);
     world = await createWorld($('#scene'), {
-      step: glow, still, order, fixed: location.search.startsWith('?debug'), playing: () => music.playing, level: () => still ? { low: 0, high: 0 } : music.level(), bins: () => still ? null : music.bins(), onAmp: () => music.toggle(), onPick: pick, trip: () => u, season: () => season,
+      step: glow, still, order, fixed: location.search.startsWith('?debug'), playing: () => music.playing, level: () => still ? { low: 0, high: 0 } : music.level(), bins: () => still ? null : music.bins(), onAmp: () => music.toggle(), onSign: to => go(to, true), onSanta: () => setTimeout(() => $('#found').open || $('#found').showModal(), 120), // after the click a tap ends with, which would land on the dialog
+      onPick: pick, trip: () => u, season: () => season,
       onDrag: dx => scrollBy({ top: (here.startsWith('gh') ? dx : -dx) * unit() * 1.6, behavior: 'instant' }),
       onFrame(places, now, at, project, W, dist, landmarks, near) {
         if (dist) { now = near && dist < 60 ? 'village' : ''; at = here; chart(dist, project, W, landmarks); }

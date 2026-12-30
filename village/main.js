@@ -5,8 +5,8 @@ import { seasonOf } from './season-name.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], root = document.documentElement;
 const ui = {
-  en: { seek: 'Position in the song', play: 'Play music', pause: 'Pause music', prev: 'Previous', next: 'Next', close: 'Back to the village', lang: 'Српски', flat: 'Text', deep: '3D', roam: 'Free roam', whole: 'See it all', tour: 'Back to the tour', zin: 'Zoom in', zout: 'Zoom out', left: 'Turn left', right: 'Turn right' },
-  sr: { seek: 'Место у песми', play: 'Пусти музику', pause: 'Заустави музику', prev: 'Претходно', next: 'Следеће', close: 'Назад у село', lang: 'English', flat: 'Текст', deep: '3D', roam: 'Слободно кретање', whole: 'Види све', tour: 'Назад на обилазак', zin: 'Приближи', zout: 'Удаљи', left: 'Окрени лево', right: 'Окрени десно' },
+  en: { player: 'Music player', seek: 'Position in the song', play: 'Play music', pause: 'Pause music', prev: 'Previous', next: 'Next', close: 'Back to the village', lang: 'Српски', flat: 'Text', deep: '3D', roam: 'Free roam', whole: 'See it all', tour: 'Back to the tour', zin: 'Zoom in', zout: 'Zoom out', left: 'Turn left', right: 'Turn right' },
+  sr: { player: 'Музички плејер', seek: 'Место у песми', play: 'Пусти музику', pause: 'Заустави музику', prev: 'Претходно', next: 'Следеће', close: 'Назад у село', lang: 'English', flat: 'Текст', deep: '3D', roam: 'Слободно кретање', whole: 'Види све', tour: 'Назад на обилазак', zin: 'Приближи', zout: 'Удаљи', left: 'Окрени лево', right: 'Окрени десно' },
 };
 const both = (en, sr) => en === sr ? en : `<i class="en">${en}</i><i class="sr" lang="sr">${sr}</i>`, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const links = list => list.length ? `<p class="links">${list.map(([t, u]) => `<a href="${u}">${Array.isArray(t) ? both(...t) : t}</a>`).join('')}</p>` : '';
@@ -40,7 +40,7 @@ const spot = Object.fromEntries(ids.map(id => [id, $('#spot-' + id)]));
 function paint() {
   const t = ui[lang]; root.lang = root.dataset.l = lang; $('#lang').textContent = t.lang; $('#lang').lang = lang === 'en' ? 'sr' : 'en'; $('#flat').textContent = flat ? t.deep : t.flat; $('#flat').hidden = !world && !flat;
   for (const b of $$('.play')) { b.textContent = music.playing ? t.pause : t.play; b.setAttribute('aria-pressed', music.playing); }
-  $('#hush').hidden = !music.playing; $('#seek').setAttribute('aria-label', t.seek); clock();
+  $('#pp').setAttribute('aria-label', music.playing ? t.pause : t.play); $('#player').classList.toggle('on', music.playing); $('#player').setAttribute('aria-label', t.player); $('#seek').setAttribute('aria-label', t.seek); clock();
   for (const k of ['prev', 'next', 'close']) $('#' + k).textContent = t[k];
   for (const id of ids) { spot[id].w = 0; spot[id].firstChild.textContent = names[id][lang][0]; spot[id].setAttribute('aria-pressed', id === open); }
   root.dataset.season = season; $('#free').textContent = roaming ? t.tour : t.roam; $('#whole').textContent = t.whole; for (const k of ['zin', 'zout', 'left', 'right']) { $('#' + k).title = t[k]; $('#' + k).setAttribute('aria-label', t[k]); }
@@ -78,8 +78,8 @@ addEventListener('keydown', e => {
   pressed = now; go(order[Math.max(0, Math.min(order.length - 1, (aimed ?? order.indexOf(here)) + way))], true);
 });
 for (const id of ids) spot[id].onclick = () => pick(id);
-for (const b of $$('.play')) b.onclick = () => music.toggle();
-function clock() { const t = Math.floor(music.time), f = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; $('#seek').value = t; $('#seek').setAttribute('aria-valuetext', f(t)); $('#time').textContent = `${f(t)} / ${f(song.length)}`; }
+for (const b of [$('#pp'), ...$$('.play')]) b.onclick = () => music.toggle();
+function clock() { const t = Math.floor(music.time), f = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; $('#seek').value = t; $('#seek').style.setProperty('--at', t / song.length); $('#seek').setAttribute('aria-valuetext', f(t)); $('#time').textContent = `${f(t)} / ${f(song.length)}`; }
 music.onchange = () => { paint(); world?.draw(); }; music.ontime = clock; $('#seek').oninput = e => music.seek(+e.target.value);
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"],[data-go]'); if (!a) return; e.preventDefault(); go(a.dataset.go ?? a.hash.slice(1)); });
 for (const b of $$('.more')) b.onclick = () => fold(b.parentNode, !b.parentNode.classList.contains('all'));
@@ -113,7 +113,7 @@ async function build() {
     await Promise.race([document.fonts.load('800 40px "Alegreya Sans"', 'GitHub Село'), new Promise(r => setTimeout(r, 1500))]).catch(() => {});
     await glow(0.16); root.classList.add('deep'); const { createWorld } = await import('./world.js'); await glow(0.32);
     world = await createWorld($('#scene'), {
-      step: glow, still, order, fixed: location.search.startsWith('?debug'), playing: () => music.playing, level: () => still ? { low: 0, high: 0 } : music.level(), bins: () => still ? null : music.bins(), onPick: pick, trip: () => u, season: () => season,
+      step: glow, still, order, fixed: location.search.startsWith('?debug'), playing: () => music.playing, level: () => still ? { low: 0, high: 0 } : music.level(), bins: () => still ? null : music.bins(), onAmp: () => music.toggle(), onPick: pick, trip: () => u, season: () => season,
       onDrag: dx => scrollBy({ top: (here.startsWith('gh') ? dx : -dx) * unit() * 1.6, behavior: 'instant' }),
       onFrame(places, now, at, project, W, dist, landmarks, near) {
         if (dist) { now = near && dist < 60 ? 'village' : ''; at = here; chart(dist, project, W, landmarks); }

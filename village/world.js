@@ -16,7 +16,7 @@ import { createRoam } from './roam.js';
 
 const spots = { family: [-7.5, 2.75, 2.6], village: [-10.2, 3, 1.8], dog: [-5.3, 0.95, 3.6], music: [-1.3, 3.7, 2], gym: [-0.6, 1.4, 5.3], work: [3.2, 1.75, 3], fantasy: [3.4, 2.5, -3], basketball: [8, 4.6, 0.6], faith: [8.5, 10.4, -11] };
 
-export async function createWorld(canvas, { step = async () => {}, onPick, onFrame, onDrag, playing, level, bins, still, trip, order, season, fixed }) {
+export async function createWorld(canvas, { step = async () => {}, onAmp, onPick, onFrame, onDrag, playing, level, bins, still, trip, order, season, fixed }) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); renderer.toneMapping = T.NeutralToneMapping; const rich = innerWidth > 820 && !matchMedia('(pointer: coarse)').matches;
   let ratio = min(devicePixelRatio, 2); renderer.setPixelRatio(ratio); renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap;
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(28, 1, 1, 760); scene.fog = new T.Fog(0xffffff, 34, 90);
@@ -84,7 +84,7 @@ export async function createWorld(canvas, { step = async () => {}, onPick, onFra
   }
 
   // While the song plays, evening falls over the village and the strings of lights burn
-  let base = [3, 1, 0.5], party = 0;
+  let base = [3, 1, 0.5], party = 0; v.amp.hit.userData.tap = onAmp;
   function dusk() {
     const k = dark ? 0 : party, night = dark ? 1 : party; renderer.toneMappingExposure = 1 - 0.36 * k; [sun.intensity, air.intensity, scene.environmentIntensity] = [base[0] * (1 - 0.42 * k), base[1] * (1 - 0.12 * k), base[2] * (1 - 0.1 * k)];
     kit.glow.emissiveIntensity = dark ? 2.1 : 0.25 + 2.4 * k; trim.night(night); picture?.night(night);
@@ -138,7 +138,7 @@ export async function createWorld(canvas, { step = async () => {}, onPick, onFra
   const snap = () => { pan = panTo; aim(); eye.copy(eyeTo); look.copy(lookTo); light = lightTo = roam.on ? lightTo : seen(eye, look).yaw; };
   function resize() { W = canvas.clientWidth; H = canvas.clientHeight; renderer.setSize(W, H, false); picture?.size(W, H, ratio); camera.aspect = W / H; camera.updateProjectionMatrix(); const m = range().max; panTo = max(-m, min(m, panTo)); snap(); draw(); }
   function animate() {
-    const t = time, l = level(); beat += (l.low - beat) * 0.25; const want = playing() ? 1 : 0; if (party !== want) { party = still || abs(want - party) < 0.01 ? want : party + (want - party) * 0.035; dusk(); } strings.set(t, party, beat, 1 / renderer.toneMappingExposure, H * renderer.getPixelRatio() / 2 / tan);
+    const t = time, l = level(); beat += (l.low - beat) * 0.25; const want = playing() ? 1 : 0; v.amp.button.material.color.set(want ? 0x35d07a : 0xe8362f); v.amp.button.position.y = want ? 0.05 : 0.07; if (party !== want) { party = still || abs(want - party) < 0.01 ? want : party + (want - party) * 0.035; dusk(); } strings.set(t, party, beat, 1 / renderer.toneMappingExposure, H * renderer.getPixelRatio() / 2 / tan);
     v.shirts.forEach((s, i) => s.rotation.x = 0.13 * sin(t * 1.7 + i * 0.8) + beat * 0.5 * sin(t * 6 + i)); v.crowns.forEach((c, i) => { c.rotation.z = 0.025 * sin(t + i); c.scale.setScalar(1 + beat * 0.1); });
     people.animate(t, beat, still); v.hens.forEach((h, i) => h.rotation.z = -1.5 * smooth(0.55, 0.9, sin(t * 1.3 + i * 2.1)) + 0.1 * sin(t * 5 + i));
     v.smoke.forEach((s, i) => { const k = (t * 0.14 + i / 4) % 1; s.position.set(1.1 + k * 0.8, 4 + k * 2.2, -0.5); s.scale.setScalar(0.6 + k * 1.8); s.material.opacity = 0.8 * (1 - k); });
@@ -175,7 +175,7 @@ export async function createWorld(canvas, { step = async () => {}, onPick, onFra
   let down = null; const ray = new T.Raycaster();
   canvas.addEventListener('pointerdown', e => { roam.down(e); down = { x: e.clientX, y: e.clientY, pan: panTo, last: e.clientX }; canvas.setPointerCapture(e.pointerId); });
   canvas.addEventListener('pointermove', e => {
-    const mouse = e.pointerType === 'mouse'; mx = mouse ? e.offsetX / W * 2 - 1 : 0; my = mouse ? e.offsetY / H * 2 - 1 : 0; if (roam.on) return roam.drag(e); if (!down || focus) return;
+    const mouse = e.pointerType === 'mouse'; mx = mouse ? e.offsetX / W * 2 - 1 : 0; my = mouse ? e.offsetY / H * 2 - 1 : 0; if (mouse && !down) { ray.setFromCamera(new T.Vector2(mx, -my), camera); canvas.style.cursor = ray.intersectObject(v.amp.hit).length ? 'pointer' : ''; } if (roam.on) return roam.drag(e); if (!down || focus) return;
     if (trip() < 0.5) { const { half, max: m } = range(); panTo = max(-m, min(m, down.pan - (e.clientX - down.x) / W * half * 2)); draw(); } else { onDrag((e.clientX - down.last) / W); down.last = e.clientX; }
   });
   canvas.addEventListener('pointercancel', e => { roam.up(e); down = null; });
@@ -185,5 +185,5 @@ export async function createWorld(canvas, { step = async () => {}, onPick, onFra
   });
   sites.loaded = draw; await step(0.82); await sites.ready; await step(0.9); theme(); W = canvas.clientWidth; H = canvas.clientHeight; camera.aspect = W / H; camera.updateProjectionMatrix(); snap(); try { await renderer.compileAsync(scene, camera); } catch {} await step(0.97); resize(); ro.observe(canvas); animate(); render(); if (!still) renderer.setAnimationLoop(tick);
   return { jump() { renderer.setAnimationLoop(null); snap(); animate(); render(); }, focus(id) { focus = id; draw(); }, draw, slide(i) { sites.slides.go(i); draw(); }, onSlide(f) { sites.slides.changed = f; },
-    roam: { start() { focus = null; roam.start(); }, stop() { roam.stop(); draw(); }, whole() { roam.whole(); lightTo = 0.28; }, zoom: roam.zoom, turn: roam.turn, get dist() { return roam.dist; }, get at() { return roam.at; }, fly(id) { const p = landmarks[id] ?? places[id]?.at; const yaw = id === 'songs' ? STAGE[0] / TURN : places[id]?.turn ?? 0; lightTo = yaw; if (p) roam.fly(p.x, p.z, { 'gh-ng-checkup': 30, 'gh-plugins': 26, 'gh-packages': 26, 'gh-parohija': 19, 'gh-crkva': 21, health: 24, songs: 30, contact: 20, village: 30, about: 14, dog: 5, family: 9, faith: 26, basketball: 15 }[id] ?? (id in spots ? 10 : 20), id === 'dog' ? 0.4 : id === 'gh-ng-checkup' ? 4.6 : undefined, yaw); } }, season: theme, info: () => renderer.info.render };
+    roam: { start() { focus = null; roam.start(); }, stop() { roam.stop(); draw(); }, whole() { roam.whole(); lightTo = 0.28; }, zoom: roam.zoom, turn: roam.turn, get dist() { return roam.dist; }, get at() { return roam.at; }, fly(id) { const p = landmarks[id] ?? places[id]?.at; const yaw = id === 'songs' ? STAGE[0] / TURN : places[id]?.turn ?? 0; lightTo = yaw; if (p) roam.fly(p.x, p.z, { 'gh-ng-checkup': 30, 'gh-plugins': 26, 'gh-packages': 26, 'gh-parohija': 19, 'gh-crkva': 21, health: 24, songs: 30, contact: 20, village: 30, about: 14, dog: 5, family: 9, faith: 26, basketball: 15 }[id] ?? (id in spots ? 10 : 20), id === 'dog' ? 0.4 : id === 'gh-ng-checkup' ? 4.6 : undefined, yaw); } }, season: theme, info: () => renderer.info.render, ampAt() { v.amp.button.getWorldPosition(q).project(camera); return { x: (q.x + 1) / 2 * W, y: (1 - q.y) / 2 * H }; } };
 }

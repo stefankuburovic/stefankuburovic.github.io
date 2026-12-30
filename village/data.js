@@ -11,7 +11,7 @@ export const repos = [
 const job = (id, shape, year, name, role, dates, en, sr, tech) => ({ id, tech, shape, year, job: true, name, role, dates, en: [name, en, `${role[0]}, ${dates[0]}`], sr: [name, sr, `${role[1]}, ${dates[1]}`] });
 const senior = ['Senior Frontend Developer', 'Senior frontend програмер'], dev = ['Frontend Developer', 'Frontend програмер'], engineer = ['Frontend Engineer', 'Frontend инжењер'];
 export const stops = [
-  { id: 'remote', shape: 'remote', en: ['Remote from Serbia', 'I work from Serbia, on Central European time. Walk on, and every building is a job, from today back to 2013.'], sr: ['На даљину из Србије', 'Радим из Србије, по средњоевропском времену. Настави путем: свака зграда је један посао, од данас па уназад до 2013.'] },
+  { id: 'remote', shape: 'remote', en: ['Remote from Serbia', 'I work from Serbia, on Central European time. Walk on, and every building is a job, from today back to 2012.'], sr: ['На даљину из Србије', 'Радим из Србије, по средњоевропском времену. Настави путем: свака зграда је један посао, од данас па уназад до 2013.'] },
   job('bmoffice', 'platform', 2025, 'BMOFFICE24', ['Senior Software Engineer', 'Senior софтверски инжењер'], ['since January 2025', 'од јануара 2025.'], 'An Angular platform companies use to run their business. I am its only frontend engineer.', 'Angular платформа за вођење пословања. Ја сам њен једини frontend инжењер.', 'Angular, TypeScript, Nx, NgRx Signals'),
   job('proxify', 'three', 2023, 'Proxify', ['Senior Frontend Engineer', 'Senior frontend инжењер'], ['2023 to 2025', '2023–2025.'], 'Three clients at the same time, each with a different job to do.', 'Три клијента у исто време, сваки са другачијим послом.', 'React, TypeScript, DevExtreme'),
   job('flix', 'cinema', 2022, 'FlixForge', senior, ['2022 to 2023', '2022–2023.'], 'One streaming service on the web, smart TVs and phones.', 'Један стриминг сервис на вебу, паметним телевизорима и телефонима.', 'AngularJS, React, webOS, Tizen'),
@@ -22,6 +22,7 @@ export const stops = [
   job('sentinel', 'london', 2015, 'Sentinel Software', dev, ['2015 to 2017', '2015–2017.'], 'Several products for a UK company, mostly in AngularJS.', 'Више производа за компанију из Велике Британије, углавном у AngularJS-у.', 'AngularJS'),
   job('gecko', 'bank', 2014, 'Gecko Solutions', dev, ['2014', '2014.'], 'Web interfaces for online banking.', 'Веб интерфејси за електронско банкарство.', 'AngularJS, jQuery'),
   job('propulsion', 'rocket', 2013, 'Propulsion Apps', dev, ['2013', '2013.'], 'Business tools and websites, in a small team.', 'Пословни алати и сајтови, у малом тиму.', 'Zend Framework, WordPress, jQuery'),
+  { id: 'cofa', shape: 'webshop', job: true, en: ['Cofa Media', 'E-commerce websites, back in 2012. This is the oldest building on the road.', '2012'], sr: ['Cofa Media', 'E-commerce сајтови, још 2012. године. Ово је најстарија зграда на путу.', '2012.'], year: 2012 },
   { id: 'post', shape: 'post', en: ['The post office', 'The road ends here, and the conversation can start. Send me a message on LinkedIn.'], sr: ['Пошта', 'Овде се пут завршава, а разговор може да почне. Пошаљи ми поруку на LinkedIn-у.'] },
 ];
 export const stories = {

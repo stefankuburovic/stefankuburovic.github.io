@@ -23,7 +23,7 @@ export function buildSites(kit) {
 
   // The clinic: an app on the lift, and a ring that scans it
   place('health', ...CLINIC, -0.12); const white = 0xfdfaf2, teal = 0x2f7f86;
-  add(box(8.6, 0.3, 5.4), 0xb5b6ab, 0, 0, 0.6); add(box(3.4, 2.7, 3), white, -2.1, 1.45, -0.5); kit.roof(-2.1, 2.75, -0.5, 3.9, 3, 1.35, teal, white); kit.group.userData.id = 'health';
+  add(box(8.6, 0.3, 5.4), 0xb5b6ab, 0, 0, 0.6); add(box(3.4, 2.7, 3), white, -2.1, 1.45, -0.5); kit.roof(-2.1, 2.75, -0.5, 3.9, 3, 1.35, teal, white); kit.group.userData.id = 'health'; kit.string(-0.2, 3.02, 1.16, 3.75, 3.02, 1.16); kit.string(3.75, 3.02, -2.1, 3.75, 3.02, 1.16);
   for (const [w, h, x, y, z, d] of [[4, 0.28, 1.7, 3, -0.5, 3.2], [4, 2.8, 1.7, 1.5, -1.95, 0.14]]) add(box(w, h, d), h > 1 ? 0xdfe9e6 : teal, x, y, z); for (const x of [3.55]) for (const z of [-1.8, 0.9]) add(box(0.22, 2.9, 0.22), white, x, 1.5, z);
   for (let i = 0; i < 9; i++) add(box(0.4, 0.05, 0.5), i % 2 ? 0xffc93c : 0x33403f, 0.1 + i * 0.4, 0.17, 0.95);
   add(box(1.05, 1.5, 0.12), teal, -2.9, 0.95, 1.02); add(box(0.8, 0.7, 0.14), kit.glow, -2.9, 1.25, 1.03); add(box(1.2, 0.95, 0.1), 0xffffff, -1.4, 1.55, 1.02); add(box(1.05, 0.8, 0.12), kit.glow, -1.4, 1.55, 1.03); add(box(0.05, 0.8, 0.15), 0xffffff, -1.4, 1.55, 1.03); add(box(1.6, 0.09, 0.42), 0x9b6b43, -1.4, 0.5, 1.5); for (const x of [-2, -0.8]) add(box(0.1, 0.35, 0.34), 0x7c5234, x, 0.3, 1.5);

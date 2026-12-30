@@ -2,7 +2,7 @@
 import * as T from 'three';
 import { sin, cos, PI, box, cyl, ball, cone, ringGeo, rough, shade, rnd, ground, arch, gable, bend, LAP } from './kit.js';
 import { stops } from './data.js';
-import { buildStops, stopX } from './stops.js';
+import { buildStops, stopX, GAP } from './stops.js';
 
 export const ROAD_Z = 30, END = stopX(stops.length - 1) + 9;
 /** Street lamps stand between the buildings, never in front of a screen or a sign. */
@@ -38,7 +38,7 @@ export function buildRoads(kit) {
   const stone = kit.paint(box(0.42, 0.1, 0.3), 0xffffff), cob = new T.InstancedMesh(stone, new T.MeshStandardMaterial({ flatShading: true, roughness: 0.95 }), 1960), d = new T.Object3D(), col = new T.Color();
   for (let i = 0; i < 1960; i++) { const r = i % 8, x = -2 - Math.floor(i / 8) * 0.4 - (r % 2) * 0.2, z = ROAD_Z - 1.12 + r * 0.32, [X, Z, a] = bend(x, z); d.position.set(X, ground(X, Z) + 0.06 + rnd() * 0.03, Z); d.rotation.y = a + (rnd() - 0.5) * 0.2; d.updateMatrix(); cob.setMatrixAt(i, d.matrix); cob.setColorAt(i, col.setScalar(0.42 + rnd() * 0.25)); } out.cobbles = cob.material; out.earth = [path.material, trail.material]; cob.receiveShadow = true; cob.raycast = () => {}; kit.scene.add(cob);
   const run = place(null, 0, ROAD_Z); for (let x = 3; x < END; x += 1.7) { add(box(0.8, 0.02, 0.09), 0xfff6e6, x, 0.13, 0); for (const z of [-1.25, 1.25]) add(box(1.98, 0.12, 0.14), 0xc9ccc6, x, 0.06, z); } kit.curve(run, ROAD_Z);
-  for (const x of lamps) kit.lampPost(x, ROAD_Z - 1.75); for (let i = 0; i < stops.length; i++) kit.lampPost(stopX(i) + 4.4, ROAD_Z - 1.75);
+  for (const x of lamps) kit.lampPost(x, ROAD_Z - 1.75); for (let i = 0; i < stops.length; i++) kit.lampPost(stopX(i) + GAP / 2, ROAD_Z - 1.75);
 
   // Signpost at the crossroads
   const sign = place('cross', 0, ROAD_Z - 2.6); add(cyl(0.11, 0.14, 4.4, 8), 0x8a5c38, 0, 2.2, 0); add(cone(0.2, 0.25, 8), 0x6d3f2a, 0, 4.5, 0); for (let i = 0; i < 7; i++) add(rough(ball(0.26, 1), 0.12), 0xa4a69c, cos(i * 0.9) * 0.36, 0.08, sin(i * 0.9) * 0.36);

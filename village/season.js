@@ -1,6 +1,6 @@
 // Four seasons: what is visible, what colour things are, and what falls from the sky.
 import * as T from 'three';
-import { sin, cos, PI, rnd, ground, box, cyl, ball, cone, rough, shade, MID, TURN } from './kit.js';
+import { sin, cos, PI, rnd, ground, box, cyl, ball, cone, rough, shade } from './kit.js';
 
 const look = {
   winter: { sky: [0x86b7d6, 0x0a1a2a, 0xf0ebe2, 0x3f6f78], snow: 1, land: 0xecf5ff, night: 0x86a9b8, far: [0xdfe9ee, 0x3a6470], farther: [0xeaf1f4, 0x4a7681], fog: [0xe9f0f3, 0x3f6f78], bush: [0x8d7a66, 0x74614f, 1], bloom: [0xffffff, 0xffffff, 0], road: 0xe4dccb, blade: 0xcfc7a4, blades: 0.22, sun: 0xfffaf4, cobble: 1.5 },
@@ -10,15 +10,14 @@ const look = {
 };
 
 /** Things that stand in the village and on the roads during one season only. */
-export function buildSeasonal(kit, { houses, slots, lamps, stopXs, ROAD_Z }) {
-  const { add, part } = kit, place = (s, x, z, turn = 0, id = null) => { const g = kit.place(id, x, z, turn); g.userData.season = s; return g; }, bulbs = [0xff5a4a, 0xffd24a, 0x5ad07a, 0x5ab0ff];
-  const chain = (x0, y0, z0, x1, y1, z1, n, sag = 0.35) => { kit.mat = kit.bulb; for (let i = 0; i <= n; i++) { const k = i / n; add(ball(0.055, 1), bulbs[i % 4], x0 + (x1 - x0) * k, y0 + (y1 - y0) * k - sag * 4 * k * (1 - k), z0 + (z1 - z0) * k); } kit.mat = kit.plain; };
+export function buildSeasonal(kit, { houses, slots, stopXs, ROAD_Z }) {
+  const { add, part } = kit, place = (s, x, z, turn = 0, id = null) => { const g = kit.place(id, x, z, turn); g.userData.season = s; return g; };
 
-  // Winter: a snowman, a sledge, lights along the eaves and between the street lamps, icicles, swept snow
+
+  // Winter: a snowman, a sledge, icicles, swept snow
   place('winter', 4.9, 6, 0.15); kit.mat = kit.bare; [[0.62, 0.5], [0.45, 1.3], [0.32, 1.93]].forEach(([r, y]) => add(rough(ball(r, 3), 0.02), 0xf6fafc, 0, y, 0)); add(cone(0.055, 0.4, 8), 0xf08a2c, 0, 1.93, 0.45, [PI / 2, 0, 0]); for (const x of [-0.11, 0.11]) add(ball(0.04, 1), 0x22252a, x, 2.04, 0.28); for (let i = 0; i < 5; i++) add(ball(0.025, 1), 0x22252a, (i - 2) * 0.06, 1.8 + (i - 2) ** 2 * 0.014, 0.29); for (const y of [1.15, 1.35, 1.52]) add(ball(0.045, 1), 0x22252a, 0, y, 0.44 - (y - 1.3) * 0.12); add(cyl(0.22, 0.22, 0.38, 16), 0x22252a, 0, 2.42, 0); add(cyl(0.37, 0.37, 0.05, 18), 0x22252a, 0, 2.23, 0); add(cyl(0.225, 0.225, 0.08, 16), 0xd8332f, 0, 2.3, 0); add(new T.TorusGeometry(0.31, 0.08, 7, 20), 0xd8332f, 0, 1.67, 0, [PI / 2, 0, 0]); add(box(0.15, 0.55, 0.07), 0xd8332f, 0.2, 1.4, 0.36, [0, 0, 0.12]); for (const s of [-1, 1]) { add(cyl(0.02, 0.035, 0.95, 5), 0x6b4a36, s * 0.78, 1.5, 0, [0, 0, -s * 0.9]); for (const e of [-0.5, 0.4]) add(cyl(0.012, 0.018, 0.25, 4), 0x6b4a36, s * 1.13, 1.82, 0, [0, 0, -s * 0.9 + e]); }
   for (const z of [-0.22, 0.22]) { add(box(1.5, 0.05, 0.05), 0xd8332f, 1.9, 0.1, z); add(cyl(0.025, 0.025, 0.4, 5), 0xd8332f, 2.75, 0.24, z, [0, 0, -0.9]); for (const x of [1.4, 2.3]) add(box(0.05, 0.25, 0.05), 0xd8332f, x, 0.22, z); } for (const z of [-0.2, 0, 0.2]) add(box(1.4, 0.04, 0.16), 0xc79a62, 1.85, 0.36, z); kit.mat = kit.plain;
-  place('winter', -6.6, -1.6, 0.32); chain(-2.3, 2, 1.98, 2.3, 2, 1.98, 24, 0.08); kit.mat = kit.bare; for (let i = 0; i < 15; i++) add(cone(0.035, 0.16 + (i * 7 % 5) * 0.05, 5), 0xd8eef8, -2.2 + i * 0.315, 1.82, 1.9, [PI, 0, 0]); add(new T.TorusGeometry(0.2, 0.06, 7, 16), 0x2f6a45, 0.1, 1.25, 1.66); for (let i = 0; i < 6; i++) add(ball(0.03, 1), 0xd8332f, 0.1 + cos(i * 1.05) * 0.2, 1.25 + sin(i * 1.05) * 0.2, 1.72); kit.mat = kit.plain;
-  lamps.slice(1).forEach((x, i) => { const w = lamps[i] - x; if (w > 5) return; place('winter', x, ROAD_Z - 1.75); const r = ROAD_Z - 1.75 - MID, a = w / TURN; chain(r * sin(a), 2.95, r * (cos(a) - 1), 0, 2.95, 0, Math.round(w * 2.6)); });
+  place('winter', -6.6, -1.6, 0.32); kit.mat = kit.bare; for (let i = 0; i < 15; i++) add(cone(0.035, 0.16 + (i * 7 % 5) * 0.05, 5), 0xd8eef8, -2.2 + i * 0.315, 1.82, 1.9, [PI, 0, 0]); add(new T.TorusGeometry(0.2, 0.06, 7, 16), 0x2f6a45, 0.1, 1.25, 1.66); for (let i = 0; i < 6; i++) add(ball(0.03, 1), 0xd8332f, 0.1 + cos(i * 1.05) * 0.2, 1.25 + sin(i * 1.05) * 0.2, 1.72); kit.mat = kit.plain;
   for (let i = 0; i < slots.length; i++) { place('winter', slots[i], ROAD_Z - 1.75); if (i % 3 === 0) { kit.mat = kit.bare; add(rough(ball(0.7, 2), 0.1).scale(1.5, 0.45, 0.7), 0xf4f8fb, 0, 0.05, 3.4); kit.mat = kit.plain; } }
   stopXs.forEach((x, i) => { place('winter', x, ROAD_Z + 2); kit.mat = kit.bare; for (const e of [-3, 0.4, 3.2]) add(rough(ball(0.6, 2), 0.12).scale(1.9, 0.42, 0.7), 0xf4f8fb, e, 0.02, (i % 2) * 0.2); kit.mat = kit.plain; });
 

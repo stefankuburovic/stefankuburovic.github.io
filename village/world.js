@@ -2,8 +2,9 @@
 import * as T from 'three';
 import { createKit, ground, rnd, sin, cos, exp, PI, max, min, abs, ball, cone, smooth, rough, bend, unbend, MID, RING, LAKE, TURN } from './kit.js';
 import { buildVillage } from './village.js';
-import { buildRoads, houses, slots, lamps, ROAD_Z, END } from './roads.js';
+import { buildRoads, houses, slots, lamps, ROAD_Z, END, CHURCH } from './roads.js';
 import { stopX } from './stops.js';
+import { buildLights, hangLights } from './lights.js';
 import { buildSeasonal, createWeather, seasonLook } from './season.js';
 import { buildSites, CLINIC, STEPS, STAGE } from './sites.js';
 import { buildDetails } from './details.js';
@@ -15,7 +16,7 @@ import { createRoam } from './roam.js';
 
 const spots = { family: [-7.5, 2.75, 2.6], village: [-10.2, 3, 1.8], dog: [-5.3, 0.95, 3.6], music: [-1.3, 3.7, 2], gym: [-0.6, 1.4, 5.3], work: [3.2, 1.75, 3], fantasy: [3.4, 2.5, -3], basketball: [8, 4.6, 0.6], faith: [8.5, 10.4, -11] };
 
-export async function createWorld(canvas, { step = async () => {}, onPick, onFrame, onDrag, level, bins, still, trip, order, season, fixed }) {
+export async function createWorld(canvas, { step = async () => {}, onPick, onFrame, onDrag, playing, level, bins, still, trip, order, season, fixed }) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); renderer.toneMapping = T.NeutralToneMapping; const rich = innerWidth > 820 && !matchMedia('(pointer: coarse)').matches;
   let ratio = min(devicePixelRatio, 2); renderer.setPixelRatio(ratio); renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap;
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(28, 1, 1, 760); scene.fog = new T.Fog(0xffffff, 34, 90);
@@ -37,7 +38,7 @@ export async function createWorld(canvas, { step = async () => {}, onPick, onFra
   const far = new T.MeshBasicMaterial({ fog: false }), farther = new T.MeshBasicMaterial({ fog: false });
   for (let i = 0; i < 16; i++) { const at = (a, r) => [r * sin(a), MID + r * cos(a)], [x, z] = at((i + 0.5) / 16 * PI * 2, 182), [u, w] = at(i / 16 * PI * 2, 150), m = kit.add(new T.SphereGeometry(52 + (i % 3) * 4, 40, 20), farther, x, -41, z), n = kit.add(new T.SphereGeometry(38 + (i % 2) * 4, 40, 20), far, u, -34, w); for (const o of [m, n]) { o.castShadow = o.receiveShadow = false; o.raycast = () => {}; } }
 
-  await step(0.4); const v = buildVillage(kit); await step(0.5); const roads = buildRoads(kit); await step(0.6); const sites = buildSites(kit); await step(0.68); const small = buildDetails(kit, roads); await step(0.74); const extra = buildSeasonal(kit, { houses, slots, lamps, stopXs: stops.map((_, i) => stopX(i)), ROAD_Z }), weather = createWeather(scene), people = buildPeople(kit), trim = buildTrim(kit), blades = [], flowers = [], woods = [];
+  await step(0.4); const v = buildVillage(kit); await step(0.5); const roads = buildRoads(kit); await step(0.6); const sites = buildSites(kit); await step(0.68); const small = buildDetails(kit, roads); await step(0.74); const extra = buildSeasonal(kit, { houses, slots, lamps, stopXs: stops.map((_, i) => stopX(i)), ROAD_Z }), weather = createWeather(scene), people = buildPeople(kit), trim = buildTrim(kit), strings = (hangLights(kit, { lamps, ROAD_Z, bend, ground, CHURCH }), buildLights(kit, scene, rich)), blades = [], flowers = [], woods = [];
   const places = { ...Object.fromEntries(Object.entries(spots).map(([id, p]) => [id, { at: new T.Vector3(...p), y: p[1], stage: 'village' }])), ...Object.fromEntries(Object.entries(roads.places).map(([id, [x, y, z, h]]) => [id, { x, z, turn: bend(x, z)[2], at: new T.Vector3(bend(x, z)[0], y - 7 + 0.1, bend(x, z)[1]), h, stage: id.slice(0, 2) }])) };
 
   // Plants, everywhere but on the roads
@@ -72,14 +73,21 @@ export async function createWorld(canvas, { step = async () => {}, onPick, onFra
   let dark = false;
   function theme() {
     const s = getComputedStyle(document.documentElement).colorScheme; const S = seasonLook[season()], pick = ([a, b]) => dark ? b : a; dark = s === 'dark' || (s !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
-    sun.color.set(dark ? 0x9fc4ff : S.sun); sun.intensity = dark ? 1.4 : S.snow ? 3.3 : 3.9; kit.uniforms.cloud.value = dark ? 0.2 : S.snow ? 0.13 : 0.3; air.color.set(dark ? 0x4f8fa8 : 0xdff3ff); air.groundColor.set(dark ? 0x17382c : S.snow ? 0xc3d2e2 : 0x8c9a4a); air.intensity = dark ? 0.72 : S.snow ? 0.72 : 0.74; sky.set({ top: dark ? S.sky[1] : S.sky[0], low: dark ? S.sky[3] : S.sky[2], sun: dark ? 0x7fa8c8 : 0xffd9a0, land: dark ? S.night : S.land, moon: dark }); scene.environmentIntensity = dark ? 0.72 : 0.5; kit.uniforms.rim.value.set(dark ? 0x4f86a8 : S.snow ? 0xbfd8ee : 0xffe2b0).multiplyScalar(dark ? 0.32 : 0.16); picture?.night(dark);
+    sun.color.set(dark ? 0x9fc4ff : S.sun); sun.intensity = dark ? 1.4 : S.snow ? 3.3 : 3.9; kit.uniforms.cloud.value = dark ? 0.2 : S.snow ? 0.13 : 0.3; air.color.set(dark ? 0x4f8fa8 : 0xdff3ff); air.groundColor.set(dark ? 0x17382c : S.snow ? 0xc3d2e2 : 0x8c9a4a); air.intensity = dark ? 0.72 : S.snow ? 0.72 : 0.74; sky.set({ top: dark ? S.sky[1] : S.sky[0], low: dark ? S.sky[3] : S.sky[2], sun: dark ? 0x7fa8c8 : 0xffd9a0, land: dark ? S.night : S.land, moon: dark }); scene.environmentIntensity = dark ? 0.72 : 0.5; kit.uniforms.rim.value.set(dark ? 0x4f86a8 : S.snow ? 0xbfd8ee : 0xffe2b0).multiplyScalar(dark ? 0.32 : 0.16); 
     small.firs.color.set(pick(S.far)).multiplyScalar(dark ? 0.72 : S.snow ? 0.74 : 0.8); small.mushrooms.visible = season() === 'autumn' || season() === 'summer'; small.peak.color.set(pick(S.farther)).lerp(new T.Color(dark ? 0x35586a : 0x9dbdd2), 0.5); small.peak.emissive.copy(small.peak.color).multiplyScalar(dark ? 0.25 : 0.42); small.cap.color.set(dark ? 0x7fa0b0 : 0xffffff); small.wire.color.set(dark ? 0x0c1f24 : 0x3a4147); small.smoke.color.set(dark ? 0x6f8f9a : 0xffffff);
     grass.material.color.set(dark ? S.night : S.land); far.color.set(pick(S.far)); farther.color.set(pick(S.farther)); scene.fog.color.set(pick(S.fog));
     kit.uniforms.snow.value = S.snow; for (const [m, [a, b, k]] of [[kit.leaf, S.bush], [kit.bloom, S.bloom]]) { const u = m.userData.tint; u.uA.value.set(a); u.uB.value.set(b); u.uMix.value = k; }
     kit.blade.color.set(S.blade); blades.forEach(([m, n]) => m.count = Math.round(min(n, m.instanceMatrix.count) * S.blades)); flowers.forEach(m => m.visible = !S.snow && season() !== 'autumn'); woods.forEach(m => m.visible = !S.snow);
     v.crowns.forEach(c => { c.visible = !S.snow; c.userData.fruit.visible = season() === 'summer' || season() === 'autumn'; }); v.ducks.forEach(d => d.visible = !S.snow); v.bees.visible = !S.snow; v.water.material.color.set(S.snow ? 0xd8ecf4 : 0x4f9fbe); flies.visible = season() === 'summer' || season() === 'spring';
     roads.earth.forEach(m => m.color.set(S.road)); roads.cobbles.color.setScalar(S.cobble); kit.season(season()); weather.set(season());
-    lamp.intensity = dark ? 24 : 0; kit.glow.emissiveIntensity = dark ? 2.1 : 0.25; stars.visible = dark; trim.night(dark); flies.material.color.set(dark ? 0xfff0a0 : 0xffffff); cloudMat.color.set(dark ? 0x4b7f88 : 0xffffff); draw();
+    base = [sun.intensity, air.intensity, scene.environmentIntensity]; stars.visible = dark; dusk(); flies.material.color.set(dark ? 0xfff0a0 : 0xffffff); cloudMat.color.set(dark ? 0x4b7f88 : 0xffffff); draw();
+  }
+
+  // While the song plays, evening falls over the village and the strings of lights burn
+  let base = [3, 1, 0.5], party = 0;
+  function dusk() {
+    const k = dark ? 0 : party, night = dark ? 1 : party; renderer.toneMappingExposure = 1 - 0.36 * k; [sun.intensity, air.intensity, scene.environmentIntensity] = [base[0] * (1 - 0.42 * k), base[1] * (1 - 0.12 * k), base[2] * (1 - 0.1 * k)];
+    kit.glow.emissiveIntensity = dark ? 2.1 : 0.25 + 2.4 * k; trim.night(night); picture?.night(night);
   }
 
   // Camera
@@ -130,7 +138,7 @@ export async function createWorld(canvas, { step = async () => {}, onPick, onFra
   const snap = () => { pan = panTo; aim(); eye.copy(eyeTo); look.copy(lookTo); light = lightTo = roam.on ? lightTo : seen(eye, look).yaw; };
   function resize() { W = canvas.clientWidth; H = canvas.clientHeight; renderer.setSize(W, H, false); picture?.size(W, H, ratio); camera.aspect = W / H; camera.updateProjectionMatrix(); const m = range().max; panTo = max(-m, min(m, panTo)); snap(); draw(); }
   function animate() {
-    const t = time, l = level(); beat += (l.low - beat) * 0.25;
+    const t = time, l = level(); beat += (l.low - beat) * 0.25; const want = playing() ? 1 : 0; if (party !== want) { party = still || abs(want - party) < 0.01 ? want : party + (want - party) * 0.035; dusk(); } strings.set(t, party, beat, 1 / renderer.toneMappingExposure, H * renderer.getPixelRatio() / 2 / tan);
     v.shirts.forEach((s, i) => s.rotation.x = 0.13 * sin(t * 1.7 + i * 0.8) + beat * 0.5 * sin(t * 6 + i)); v.crowns.forEach((c, i) => { c.rotation.z = 0.025 * sin(t + i); c.scale.setScalar(1 + beat * 0.1); });
     people.animate(t, beat, still); v.hens.forEach((h, i) => h.rotation.z = -1.5 * smooth(0.55, 0.9, sin(t * 1.3 + i * 2.1)) + 0.1 * sin(t * 5 + i));
     v.smoke.forEach((s, i) => { const k = (t * 0.14 + i / 4) % 1; s.position.set(1.1 + k * 0.8, 4 + k * 2.2, -0.5); s.scale.setScalar(0.6 + k * 1.8); s.material.opacity = 0.8 * (1 - k); });
@@ -141,7 +149,7 @@ export async function createWorld(canvas, { step = async () => {}, onPick, onFra
     clouds.forEach(c => { const a = c.userData.a + t * 0.004; c.position.set(165 * sin(a), c.userData.y, MID + 165 * cos(a)); c.rotation.y = a; }); birds.forEach(b => { const { i, wings } = b.userData, a = t * 0.12 + i * 0.16; b.position.set(24 * cos(a) + i, 14 + sin(a * 3 + i), -16 + 15 * sin(a)); b.rotation.y = -a + PI; wings.forEach((w, s) => w.rotation.z = (s ? 1 : -1) * 0.5 * sin(t * 7 + i)); });
     const down = smooth(15, 23, fz), low = down > 0.5, cx = low ? look.x : 0, cy = -7 * down, cz = low ? look.z : 0, lit = bend(fx, ROAD_Z - 1);
     home.forEach(([x, y, z, p], i) => { dummy.position.set(cx + x + sin(t * 0.4 + p) * 0.8, cy + y + sin(t * 0.7 + p * 2) * 0.4 + beat * 1.5 * sin(p * 5), cz + z + cos(t * 0.3 + p) * 0.6); dummy.scale.setScalar(0.55 + 0.35 * sin(t * 2 + p) + l.high * 1.1); dummy.updateMatrix(); flies.setMatrixAt(i, dummy.matrix); }); flies.instanceMatrix.needsUpdate = true;
-    const side = down < 0.5 && abs(look.x) > 11; lamp.intensity = dark ? (down > 0.5 ? 13 : 24) : 0; lamp.position.set(low ? lit[0] : side ? look.x + 4 : -4.6, low ? -3.9 : side ? 3.4 : 2, low ? lit[1] : side ? look.z + 6 : 1.4);
+    const side = down < 0.5 && abs(look.x) > 11; lamp.intensity = (dark ? 1 : party * 0.8) * (down > 0.5 ? 13 : 24); lamp.position.set(low ? lit[0] : side ? look.x + 4 : -4.6, low ? -3.9 : side ? 3.4 : 2, low ? lit[1] : side ? look.z + 6 : 1.4);
   }
   function render() {
     if (!W || !H) return; // Hidden behind the text version.

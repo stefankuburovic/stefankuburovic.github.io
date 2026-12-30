@@ -18,7 +18,7 @@ $('#gh').insertAdjacentHTML('beforeend', repos.map(r => { const e = extras[r.id]
 $('#li').insertAdjacentHTML('beforeend', stops.map(s => `<section class="stop" id="li-${s.id}"><h2>${both(s.en[0], s.sr[0])}</h2>${s.job ? `<p class="when">${both(s.en[2], s.sr[2])}</p>` : ''}<p>${both(s.en[1], s.sr[1])}</p>${list('li-' + s.id)}${s.tech ? `<p class="tech">${s.tech}</p>` : ''}${s.id === 'post' ? '<div class="acts"><a class="btn li" href="https://www.linkedin.com/in/stefankuburovic/">LinkedIn</a></div>' : ''}</section>`).join(''));
 
 // In 3D a card is a caption: name, one line, and a button for the rest
-for (const e of $$('.stop')) { if (/^(village|cross|li-remote|li-post)$/.test(e.id)) continue; e.insertAdjacentHTML('beforeend', `<button class="more" type="button" aria-expanded="false"><span>${both('Details', 'Детаљније')}</span><span>${both('Less', 'Мање')}</span></button>`); }
+for (const e of $$('.stop')) { if (/^(village|cross|li-remote|li-cofa|li-post)$/.test(e.id)) continue; e.insertAdjacentHTML('beforeend', `<button class="more" type="button" aria-expanded="false"><span>${both('Details', 'Детаљније')}</span><span>${both('Less', 'Мање')}</span></button>`); }
 $('#gh-crkva .did').insertAdjacentHTML('beforebegin', `<div class="tabs">${[['Home', 'Почетна'], ['Services', 'Богослужења'], ['Calendar', 'Календар'], ['Parishes', 'Парохије'], ['Treasury', 'Ризница']].map(([en, sr], i) => `<button type="button" aria-pressed="${!i}">${both(en, sr)}</button>`).join('')}</div>`);
 $$('.tabs button').forEach((b, i) => b.onclick = () => world?.slide(i));
 
@@ -80,7 +80,7 @@ addEventListener('keydown', e => {
 for (const id of ids) spot[id].onclick = () => pick(id);
 for (const b of $$('.play')) b.onclick = () => music.toggle();
 function clock() { const t = Math.floor(music.time), f = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; $('#seek').value = t; $('#seek').setAttribute('aria-valuetext', f(t)); $('#time').textContent = `${f(t)} / ${f(song.length)}`; }
-music.onchange = paint; music.ontime = clock; $('#seek').oninput = e => music.seek(+e.target.value);
+music.onchange = () => { paint(); world?.draw(); }; music.ontime = clock; $('#seek').oninput = e => music.seek(+e.target.value);
 document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"],[data-go]'); if (!a) return; e.preventDefault(); go(a.dataset.go ?? a.hash.slice(1)); });
 for (const b of $$('.more')) b.onclick = () => fold(b.parentNode, !b.parentNode.classList.contains('all'));
 $('#flat').onclick = async () => { if (roaming) free(false); const at = flat ? $$('.stop').filter(e => e.offsetHeight && e.getBoundingClientRect().top < 120).at(-1)?.id : here; flat = !flat; keep('flat', flat ? '1' : '0'); if (!flat && !world) await build(); mode(); if (at) go(at); root.classList.remove('loading'); };
@@ -113,7 +113,7 @@ async function build() {
     await Promise.race([document.fonts.load('800 40px "Alegreya Sans"', 'GitHub Село'), new Promise(r => setTimeout(r, 1500))]).catch(() => {});
     await glow(0.16); root.classList.add('deep'); const { createWorld } = await import('./world.js'); await glow(0.32);
     world = await createWorld($('#scene'), {
-      step: glow, still, order, fixed: location.search.startsWith('?debug'), level: () => still ? { low: 0, high: 0 } : music.level(), bins: () => still ? null : music.bins(), onPick: pick, trip: () => u, season: () => season,
+      step: glow, still, order, fixed: location.search.startsWith('?debug'), playing: () => music.playing, level: () => still ? { low: 0, high: 0 } : music.level(), bins: () => still ? null : music.bins(), onPick: pick, trip: () => u, season: () => season,
       onDrag: dx => scrollBy({ top: (here.startsWith('gh') ? dx : -dx) * unit() * 1.6, behavior: 'instant' }),
       onFrame(places, now, at, project, W, dist, landmarks, near) {
         if (dist) { now = near && dist < 60 ? 'village' : ''; at = here; chart(dist, project, W, landmarks); }

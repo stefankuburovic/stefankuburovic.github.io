@@ -61,7 +61,7 @@ export function createKit(scene, rich = false) {
     m.customProgramCacheKey = () => 'season' + (tint ? 1 : 0) + (flat ? 1 : 0) + (rich ? 1 : 0); return m;
   };
   const tint = () => ({ uA: { value: new T.Color() }, uB: { value: new T.Color() }, uMix: { value: 0 } });
-  const plain = material(true); kit.bare = material(false); kit.soft = material(false, undefined, false); kit.lit = []; kit.leaf = material(true, tint()); kit.bloom = material(true, tint()); kit.blade = material(false); kit.mat = plain; kit.bulb = new T.MeshBasicMaterial({ vertexColors: true });
+  const plain = material(true); kit.bare = material(false); kit.soft = material(false, undefined, false); kit.lit = []; kit.strands = []; kit.dim = false; kit.leaf = material(true, tint()); kit.bloom = material(true, tint()); kit.blade = material(false); kit.mat = plain; kit.bulb = new T.MeshBasicMaterial({ vertexColors: true });
   kit.glow = new T.MeshStandardMaterial({ color: 0xffd98a, emissive: 0xffb347, emissiveIntensity: 0.3 });
   kit.gold = new T.MeshStandardMaterial({ color: 0xf2c230, emissive: 0xc98a10, emissiveIntensity: 0.18, roughness: 0.28, metalness: 0.75 });
   const paint = (geo, color) => { const g = geo.index ? geo.toNonIndexed() : geo, c = new T.Color(color), n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([c.r, c.g, c.b], i * 3); g.setAttribute('color', new T.BufferAttribute(a, 3)); g.deleteAttribute('uv'); return g; };
@@ -94,13 +94,17 @@ export function createKit(scene, rich = false) {
     const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4;
     const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshStandardMaterial({ map: t, roughness: 1, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.25 })); m.position.set(x, y, z); m.rotation.set(...rot); kit.group.add(m); return m;
   };
+  /** A string of lights between two points of the group being built. kit.dim is on while a church is built. */
+  kit.string = (x0, y0, z0, x1, y1, z1, sag = 0.06) => { if (!kit.dim) kit.strands.push({ group: kit.group, from: [x0, y0, z0], to: [x1, y1, z1], sag }); };
+  /** Lights round the edge of a flat roof: front and sides. */
+  kit.rim = (w, d, y, x = 0, z = 0) => { kit.string(x - w / 2, y, z + d / 2, x + w / 2, y, z + d / 2); for (const s of [-1, 1]) kit.string(x + s * w / 2, y, z - d / 2, x + s * w / 2, y, z + d / 2); };
   /** Tiled roof with its ridge along x. */
   kit.roof = (x, y, z, w, d, h, color, wall) => {
     const len = Math.hypot(d / 2 + 0.35, h * (d / 2 + 0.35) / (d / 2)), a = Math.atan2(h, d / 2), n = max(4, Math.round(len / 0.34));
     if (wall) add(gable(d, h, w - 0.5), wall, x, y, z, [0, PI / 2, 0]);
     for (const s of [-1, 1]) for (let i = 0; i < n; i++) { const k = (i + 0.5) / n * len; add(box(w, 0.09, len / n * 1.3), shade(color, [1, 0.9, 0.96][i % 3]), x, y + h - Math.sin(a) * k + 0.09, z + s * Math.cos(a) * k, [s * (a + 0.09), 0, 0]); }
     add(box(w + 0.06, 0.13, 0.22), shade(color, 0.8), x, y + h + 0.13, z); for (let i = 0; i < w / 0.34; i++) add(cyl(0.12, 0.12, 0.3, 8), shade(color, 0.76 + (i % 2) * 0.12), x - w / 2 + 0.17 + i * 0.34, y + h + 0.17, z, [0, 0, PI / 2]);
-    const ey = y + h - Math.sin(a) * len + 0.02, ez = Math.cos(a) * len + 0.04; for (const s of [-1, 1]) add(cyl(0.065, 0.065, w, 8), 0x6a5448, x, ey, z + s * ez, [0, 0, PI / 2]); if (y > 1.2 && w > 2.4) { add(cyl(0.04, 0.04, y - 0.1, 7), 0x6a5448, x + w / 2 - 0.42, y / 2 + 0.05, z + d / 2 + 0.07); }
+    const ey = y + h - Math.sin(a) * len + 0.02, ez = Math.cos(a) * len + 0.04; for (const s of [-1, 1]) { kit.string(x - w / 2, ey - 0.02, z + s * (ez + 0.1), x + w / 2, ey - 0.02, z + s * (ez + 0.1)); for (const e of [-1, 1]) kit.string(x + e * (w / 2 + 0.07), ey + 0.05, z + s * ez, x + e * (w / 2 + 0.07), y + h + 0.1, z, 0); } for (const s of [-1, 1]) add(cyl(0.065, 0.065, w, 8), 0x6a5448, x, ey, z + s * ez, [0, 0, PI / 2]); if (y > 1.2 && w > 2.4) { add(cyl(0.04, 0.04, y - 0.1, 7), 0x6a5448, x + w / 2 - 0.42, y / 2 + 0.05, z + d / 2 + 0.07); }
     for (const s of [-1, 1]) for (const e of [-1, 1]) add(box(0.08, 0.13, len), 0xf4ead8, x + e * w / 2, y + h - Math.sin(a) * len / 2 + 0.03, z + s * Math.cos(a) * len / 2, [s * a, 0, 0]);
   };
   kit.window = (x, y, z, { w = 0.7, h = 0.8, lit = true, shutters = 0, flowers = false, frame = 0xffffff } = {}) => {

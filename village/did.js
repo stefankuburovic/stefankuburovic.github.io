@@ -76,9 +76,9 @@ export const did = {
     ['GitHub Action: fails a pull request that makes the numbers worse.', 'GitHub Action: обара pull request који погоршава бројке.'],
   ],
   'gh-packages': [
-    ['ng-toast: messages that replace the archived ngx-toastr. Moving over is mostly a rename. About 5 kB.', 'ng-toast: поруке које замењују архивирани ngx-toastr. Прелазак је углавном промена имена. Око 5 kB.'],
+    ['ng-signal-toast: messages that replace the archived ngx-toastr. Moving over is mostly a rename. About 5 kB.', 'ng-signal-toast: поруке које замењују архивирани ngx-toastr. Прелазак је углавном промена имена. Око 5 kB.'],
     ['ng-signal-select: a select with search, for projects moving off ng-select. About 8 kB.', 'ng-signal-select: select са претрагом, за пројекте који прелазе са ng-select-а. Око 8 kB.'],
-    ['ng-number-input: shows 1.234,50 € while the form gets 1234.5. 2.7 kB.', 'ng-number-input: приказује 1.234,50 €, а форма добија 1234.5. 2,7 kB.'],
-    ['ng-tel-input: recognises the country, checks the number and stores it in international format.', 'ng-tel-input: препознаје земљу, проверава број и чува га у међународном формату.'],
+    ['ng-number-field: shows 1.234,50 € while the form gets 1234.5. 2.7 kB.', 'ng-number-field: приказује 1.234,50 €, а форма добија 1234.5. 2,7 kB.'],
+    ['ng-phone-input: recognises the country, checks the number and stores it in international format.', 'ng-phone-input: препознаје земљу, проверава број и чува га у међународном формату.'],
   ],
 };

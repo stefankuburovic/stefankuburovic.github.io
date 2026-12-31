@@ -54,7 +54,7 @@ The village changes with the date on your device. In winter, Santa has crashed h
 
 | Project | What it does |
 | --- | --- |
-| [**ng-checkup**](https://github.com/stefankuburovic/ng-checkup) | A one-minute modernization report for any Angular codebase. See [an example report](https://stefankuburovic.github.io/ng-checkup/example.html). |
+| [**ng-checkup**](https://github.com/stefankuburovic/ng-checkup) | A one-minute modernization report for any Angular codebase. See an example report [for developers](https://stefankuburovic.github.io/ng-checkup/example.html), [for a manager](https://stefankuburovic.github.io/ng-checkup/example-executive.html) or [for print](https://stefankuburovic.github.io/ng-checkup/example-print.html). |
 | [**ng-signal-toast**](https://www.npmjs.com/package/ng-signal-toast) | Toast notifications. Try [the demo](https://stefankuburovic.github.io/ng-toast/). |
 | [**ng-signal-select**](https://www.npmjs.com/package/ng-signal-select) | A select with search, single and multiple choice, and templates. |
 | [**ng-number-field**](https://www.npmjs.com/package/ng-number-field) | Number and currency inputs that format while you type. |

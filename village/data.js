@@ -40,7 +40,7 @@ export const stories = {
 // What a repository's own card adds to its story: links, a real screenshot for the text version, the stack.
 const gh = n => ['GitHub', 'https://github.com/stefankuburovic/' + n];
 export const extras = {
-  'ng-checkup': { cmd: 'npx ng-checkup-cli', links: [gh('ng-checkup'), ['npm', 'https://www.npmjs.com/package/ng-checkup-cli'], [['Example report', 'Пример извештаја'], 'https://stefankuburovic.github.io/ng-checkup/example.html']], img: 'report.jpg' },
+  'ng-checkup': { cmd: 'npx ng-checkup-cli', links: [gh('ng-checkup'), ['npm', 'https://www.npmjs.com/package/ng-checkup-cli'], [['Example report', 'Пример извештаја'], 'https://stefankuburovic.github.io/ng-checkup/example.html'], [['Report for a manager', 'Извештај за менаџера'], 'https://stefankuburovic.github.io/ng-checkup/example-executive.html'], [['Report for print', 'Извештај за штампу'], 'https://stefankuburovic.github.io/ng-checkup/example-print.html']], img: 'report.jpg' },
   plugins: { links: [['VS Code', 'https://marketplace.visualstudio.com/items?itemName=stefankuburovic.ng-checkup-vscode'], ['Chrome', 'https://chromewebstore.google.com/detail/ng-checkup/lkhkfilggifmaojbchomekpphldfobfj'], ['WebStorm', 'https://github.com/stefankuburovic/ng-checkup-jetbrains'], ['GitHub Action', 'https://github.com/marketplace/actions/ng-checkup']], img: 'history.jpg' },
   parohija: { tech: 'React Native, Next.js, NestJS, PostgreSQL', links: [], img: 'parohija-sr.jpg' },
   crkva: { tech: 'React, NestJS, MySQL', links: [['vozdovackacrkva.rs', 'https://vozdovackacrkva.rs']], img: 'crkva.jpg' },

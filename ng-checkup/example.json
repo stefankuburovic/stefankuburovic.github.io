@@ -1,10 +1,10 @@
 {
   "tool": {
     "name": "ng-checkup",
-    "version": "2.2.0"
+    "version": "2.7.0"
   },
-  "generatedAt": "2026-11-06T20:04:36.871Z",
-  "root": "github.com/gothinkster/angular-realworld-example-app @ 57eeb6a (Angular 12)",
+  "generatedAt": "2026-12-31T14:07:43.795Z",
+  "root": "github.com/gothinkster/angular-realworld-example-app @ 57eeb6a",
   "project": {
     "name": "ang2-conduit",
     "kind": "angular-cli",
@@ -41,26 +41,31 @@
       ],
       "findings": [
         {
+          "rule": "majors-behind",
           "severity": "high",
           "message": "Angular 12 is 10 majors behind 22 and out of support",
           "detail": "Angular supports each major for 18 months, so only the newest three get fixes; 12 receives no security patches. `ng update` moves one major at a time, which makes this 10 sequential upgrade steps, each with its own migrations to review."
         },
         {
+          "rule": "webpack-builders",
           "severity": "medium",
           "message": "1 project still built with the webpack builder",
           "detail": "The esbuild-based `application` builder has been the default since Angular 17 and builds several times faster. `ng update @angular/cli --name use-application-builder` migrates the configuration. Projects: ang2-conduit."
         },
         {
+          "rule": "end-of-life-packages",
           "severity": "medium",
           "message": "`protractor` is end of life",
           "detail": "End of life since 2023. Replaced by Playwright or Cypress."
         },
         {
+          "rule": "end-of-life-packages",
           "severity": "medium",
           "message": "`tslint` is end of life",
           "detail": "Deprecated since 2019. Replaced by ESLint with `angular-eslint`."
         },
         {
+          "rule": "end-of-life-packages",
           "severity": "medium",
           "message": "`codelyzer` is end of life",
           "detail": "A set of TSLint rules, so it died with TSLint. Replaced by `angular-eslint`."
@@ -80,6 +85,21 @@
         {
           "id": "mismatched-angular-packages",
           "label": "Angular packages on another major",
+          "value": 0
+        },
+        {
+          "id": "production-build-issues",
+          "label": "Production build settings that cost users",
+          "value": 0
+        },
+        {
+          "id": "duplicate-packages",
+          "label": "Packages installed in more than one major",
+          "value": 0
+        },
+        {
+          "id": "lint-setup-issues",
+          "label": "Lint setup issues (TSLint leftovers, angular-eslint on another major, no template accessibility rules)",
           "value": 0
         }
       ]
@@ -165,6 +185,11 @@
           "id": "deprecated-packages",
           "label": "Packages deprecated on npm",
           "value": 0
+        },
+        {
+          "id": "unused-dependencies",
+          "label": "Runtime dependencies nothing uses",
+          "value": 0
         }
       ]
     },
@@ -194,11 +219,13 @@
       ],
       "findings": [
         {
+          "rule": "zoneless-unavailable",
           "severity": "info",
           "message": "Zoneless change detection needs Angular 20.2 or newer",
           "detail": "Upgrade first; OnPush coverage is the preparation that pays off now."
         },
         {
+          "rule": "eager-components",
           "severity": "medium",
           "message": "18 components use eager change detection (100%)",
           "detail": "Without `changeDetection: ChangeDetectionStrategy.OnPush` a component is checked on every change detection cycle and usually relies on zone.js to notice mutations. These are the components to review before going zoneless.",
@@ -287,6 +314,7 @@
       ],
       "findings": [
         {
+          "rule": "module-components",
           "severity": "medium",
           "message": "18 components still declared in NgModules (16 NgModules in total)",
           "detail": "Standalone components are the default since Angular 19 and what every new API assumes. `ng generate @angular/core:standalone` converts declarations, removes the emptied NgModules and switches bootstrapping, in three passes that can be reviewed one at a time.",
@@ -315,18 +343,21 @@
           "count": 18
         },
         {
+          "rule": "decorator-inputs-outputs",
           "severity": "medium",
           "message": "9 `@Input()` decorators and 3 `@Output()` decorators left",
           "detail": "Signal inputs (`input()`) make inputs readable in `computed()` and effects without `ngOnChanges`, and are what zoneless change detection tracks. `ng generate @angular/core:signal-input-migration` and `ng generate @angular/core:output-migration` convert most of them; the rest are usually inputs written to from inside the component.",
           "count": 12
         },
         {
+          "rule": "legacy-control-flow",
           "severity": "low",
           "message": "13 uses of `*ngIf`, `*ngFor` and `[ngSwitch]`",
           "detail": "Built-in control flow (`@if`, `@for`, `@switch`) is available from Angular 17. `ng generate @angular/core:control-flow` migrates most templates automatically.",
           "count": 13
         },
         {
+          "rule": "manual-subscriptions",
           "severity": "low",
           "message": "22 manual `.subscribe()` calls in components and directives, 22 not tied to the component's lifetime",
           "detail": "Each one moves state by hand: `toSignal()` or the `async` pipe let Angular own the subscription, and a signal is what OnPush and zoneless change detection track. \"Tied to the lifetime\" means `takeUntilDestroyed`, `takeUntil`, `take` or `first` in the chain; the others end only through an explicit `unsubscribe()`, or never.",
@@ -355,6 +386,7 @@
           "count": 14
         },
         {
+          "rule": "unended-subscriptions",
           "severity": "low",
           "message": "9 `.subscribe()` calls in components and directives that nothing ever ends",
           "detail": "No `takeUntilDestroyed`, `takeUntil`, `take` or `first` in the chain, and no cleanup anywhere in the class (`ngOnDestroy`, `unsubscribe()`, `DestroyRef`). When the source outlives the component (a service, a store, `router.events`, `interval`, `fromEvent(window)`), the subscription keeps the destroyed component in memory and its callback keeps running, once more each time the component is created. Calls to `HttpClient`, `ActivatedRoute`, a form's `valueChanges`, a dialog's close event and the component's own subjects are left out, since those complete or die with the component. A service call that completes after one value (a GraphQL query, a notification) cannot be told apart from the code and is counted; for those `take(1)` documents it. `takeUntilDestroyed()` or `toSignal()` fixes the rest.",
@@ -383,6 +415,7 @@
           "count": 9
         },
         {
+          "rule": "untracked-ngfor",
           "severity": "low",
           "message": "8 `*ngFor` loops without `trackBy`",
           "detail": "Without `trackBy`, `*ngFor` follows rows by object identity. A list rebuilt from new objects, such as a fresh HTTP response, destroys and recreates every row, with its DOM and component state. Add a `trackBy` that returns a stable id, or move to `@for (...; track item.id)`. A literal array or a constant field of the class is left out. A list of strings or numbers is fine as it is, and the template cannot show that.",
@@ -458,8 +491,28 @@
           "value": 0
         },
         {
+          "id": "template-getter-calls",
+          "label": "Expensive getters read in template bindings",
+          "value": 0
+        },
+        {
           "id": "impure-pipes",
           "label": "Impure pipes",
+          "value": 0
+        },
+        {
+          "id": "unoptimized-images",
+          "label": "<img> without NgOptimizedImage",
+          "value": 5
+        },
+        {
+          "id": "nested-subscriptions",
+          "label": ".subscribe() with another .subscribe() inside",
+          "value": 0
+        },
+        {
+          "id": "animations-package",
+          "label": "Files using the @angular/animations package",
           "value": 0
         }
       ]
@@ -490,6 +543,7 @@
       ],
       "findings": [
         {
+          "rule": "behaviorsubject-services",
           "severity": "low",
           "message": "1 service holds state in a `BehaviorSubject`",
           "detail": "Each is a candidate for a `signal()`-based service: templates read it without the async pipe, `computed()` replaces `combineLatest` chains, and zoneless change detection tracks it automatically. `toObservable()` keeps existing RxJS consumers working during the move.",
@@ -559,6 +613,7 @@
       ],
       "findings": [
         {
+          "rule": "class-guards",
           "severity": "low",
           "message": "7 class-based guards and interceptors",
           "detail": "Resolve, CanActivate, HttpInterceptor. Functional guards (`CanActivateFn`, `ResolveFn`) and interceptors (`HttpInterceptorFn` with `withInterceptors`) are the current style: a function with `inject()` inside, no class, no provider. Class interceptors also need `withInterceptorsFromDi()` to keep working with `provideHttpClient`.",
@@ -587,6 +642,7 @@
           "count": 7
         },
         {
+          "rule": "constructor-injection",
           "severity": "low",
           "message": "28 classes inject through the constructor",
           "detail": "`inject()` is the current default (0 calls already in the code). It works in field initialisers and functions, and it is what signal-based code expects. `ng generate @angular/core:inject` migrates constructors automatically.",
@@ -637,6 +693,11 @@
           "value": 7
         },
         {
+          "id": "complex-functions",
+          "label": "Functions with a cognitive complexity above 15",
+          "value": 0
+        },
+        {
           "id": "unused-files",
           "label": "Files nothing imports",
           "value": 0
@@ -679,16 +740,19 @@
       ],
       "findings": [
         {
+          "rule": "karma-runner",
           "severity": "high",
           "message": "Unit tests run on Karma, which is deprecated",
           "detail": "Karma was deprecated in 2023 and receives no further development. Vitest is the Angular CLI's default runner since v21 (`@angular/build:unit-test`). With no specs written yet, moving costs only the configuration, and the first specs can be written for Vitest directly."
         },
         {
+          "rule": "no-unit-tests",
           "severity": "high",
           "message": "No unit tests found",
           "detail": "32 component and service files without a single spec. Every refactoring and upgrade step is verified by hand."
         },
         {
+          "rule": "protractor-e2e",
           "severity": "high",
           "message": "End-to-end tests use Protractor, which is end of life",
           "detail": "Protractor reached end of life in 2023 and gets no fixes, including for new browser versions. Playwright and Cypress are the usual replacements."
@@ -713,6 +777,11 @@
         {
           "id": "schema-suppressed-specs",
           "label": "Spec files with NO_ERRORS_SCHEMA or CUSTOM_ELEMENTS_SCHEMA",
+          "value": 0
+        },
+        {
+          "id": "jasmine-only-apis",
+          "label": "Spec lines using Jasmine-only APIs",
           "value": 0
         }
       ]
@@ -750,6 +819,7 @@
       ],
       "findings": [
         {
+          "rule": "strict-null-checks-off",
           "severity": "high",
           "message": "`strictNullChecks` is off",
           "files": [
@@ -760,6 +830,7 @@
           "detail": "Every value that may be `null` or `undefined` is typed as if it never is, so the most common runtime error in an Angular app is invisible to the compiler. In a large codebase switching it on is staged: a separate tsconfig that checks one folder at a time, with a count that may only go down."
         },
         {
+          "rule": "strict-templates-off",
           "severity": "high",
           "message": "`strictTemplates` is off",
           "files": [
@@ -770,6 +841,7 @@
           "detail": "Template bindings are only loosely type-checked: a wrong input type, a misspelled output payload or a possibly-undefined value passed to a component compiles and fails at runtime. Turning it on typically surfaces a batch of real bugs alongside the type noise."
         },
         {
+          "rule": "no-implicit-any-off",
           "severity": "medium",
           "message": "`noImplicitAny` is off",
           "detail": "An unannotated parameter silently becomes `any`, and no lint rule that counts the word `any` can see it.",
@@ -780,6 +852,7 @@
           ]
         },
         {
+          "rule": "explicit-any",
           "severity": "medium",
           "message": "13 explicit `any` in application code (8.8 per 1 000 lines)",
           "detail": "Files with the most are listed first. Each `any` switches type checking off for everything that flows through it.",
@@ -808,6 +881,7 @@
           "count": 7
         },
         {
+          "rule": "ts-suppressions",
           "severity": "low",
           "message": "1 `@ts-ignore` / `@ts-expect-error` comment",
           "detail": "Each switches off checking for the next line, including errors nobody has seen yet."
@@ -879,11 +953,13 @@
       ],
       "findings": [
         {
+          "rule": "known-vulnerabilities",
           "severity": "high",
           "message": "23 known vulnerabilities in 4 dependencies (15 high or critical)",
           "detail": "`@angular/common` 12.2.17: 8 advisories (CVE-2026-54266, CVE-2026-54268, CVE-2025-66035, …), all fixed by 20.3.34; `@angular/compiler` 12.2.17: 6 advisories (CVE-2026-54265, CVE-2026-50557, CVE-2026-88057, …), all fixed by 20.3.28; `@angular/core` 12.2.17: 7 advisories (CVE-2026-52725, CVE-2026-50557, CVE-2026-88057, …), all fixed by 20.3.28; `@angular/router` 12.2.17: 2 advisories (CVE-2026-111752, CVE-2026-101896), all fixed by 20.3.33. Direct dependencies at their exact versions, from the advisories in osv.dev; the full dependency tree is `npm audit`'s job."
         },
         {
+          "rule": "inner-html-bindings",
           "severity": "low",
           "message": "1 `[innerHTML]` binding in 1 template",
           "detail": "Angular sanitizes these, so they are safe on their own: scripts and event handlers are stripped. They become a hole only when the bound value went through `bypassSecurityTrustHtml`, which is worth checking for each one.",
@@ -951,6 +1027,7 @@
       ],
       "findings": [
         {
+          "rule": "click-without-keyboard",
           "severity": "medium",
           "message": "2 `(click)` handlers on a `div`, `span` or similar with no key handler",
           "detail": "Mouse-only controls: a keyboard user cannot focus the element or trigger it. A `<button>` (or an `<a>` with `href` / `routerLink`) gets focus, Enter and Space for free; otherwise the element needs `tabindex=\"0\"`, a `role` and a `(keydown.enter)` handler. WCAG 2.1.1, level A.",
@@ -967,6 +1044,7 @@
           "count": 2
         },
         {
+          "rule": "images-without-alt",
           "severity": "medium",
           "message": "5 images without `alt`",
           "detail": "A screen reader reads the file name instead. Give every `<img>` an `alt`, and an empty `alt=\"\"` to one that is only decoration. WCAG 1.1.1, level A.",
@@ -1069,6 +1147,7 @@
       "metrics": [],
       "findings": [
         {
+          "rule": "no-build-stats",
           "severity": "info",
           "message": "Run `ng build --stats-json` (or `nx build <app> --stats-json`) and re-run to include the bundle size"
         }
@@ -1082,7 +1161,7 @@
       ]
     }
   ],
-  "durationMs": 2412,
+  "durationMs": 2769,
   "plan": {
     "from": 12,
     "to": 22,

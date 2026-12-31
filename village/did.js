@@ -6,7 +6,6 @@ export const did = {
     ['Removed zone.js and moved the components to standalone.', 'Избацио сам zone.js и пребацио компоненте на standalone.'],
     ['Turned on strict type checks, brought 163 ESLint errors down to 0 and moved 313 test files from Karma to Vitest.', 'Укључио сам строгу проверу типова, свео 163 ESLint грешке на 0 и пребацио 313 тест фајлова са Karma на Vitest.'],
     ['Untangled all 133 circular imports.', 'Распетљао сам сва 133 кружна увоза.'],
-    ['Cut the JavaScript of the first load from 3.7 to 3.0 MB.', 'Смањио сам JavaScript при првом учитавању са 3,7 на 3,0 MB.'],
     ['Built automatic checks that stop the code from sliding back on any of this.', 'Направио сам аутоматске провере које не дају да се код врати на старо.'],
     ['I run the releases too, from release candidate to production.', 'Водим и објављивање, од пробне верзије до продукције.'],
   ],

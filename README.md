@@ -37,7 +37,7 @@ I'm Stefan Kuburovic, a frontend engineer from Serbia. I upgrade and modernize A
 
 ### It follows the seasons
 
-The village changes with the date on your device. In winter, Santa has crashed his sleigh into the signpost and is hiding somewhere. Find him and you get 20% off the work after the Health Check.
+The village changes with the date on your device. In winter, Santa has crashed his sleigh into the signpost and is hiding somewhere. Find him and you get 20% off the upgrade work I do after the Health Check.
 
 <table>
   <tr>
@@ -73,7 +73,7 @@ It also runs in [VS Code](https://marketplace.visualstudio.com/items?itemName=st
 The site is plain HTML, CSS and JavaScript modules, with [three.js](https://threejs.org/) loaded from a CDN. It has no framework, no dependencies to install and no build step.
 
 - **The models are code.** The houses, trees and people are built from simple shapes in JavaScript, so there are no 3D model files to download.
-- **It works without 3D.** The **Text** button turns the village into an ordinary page, and browsers without WebGL get that page automatically.
+- **It works without 3D.** The **Text** button turns the village into an ordinary page, and browsers without WebGL get that page automatically, with a picture of the village in the current season.
 - **It respects reduced motion.** If your system asks for less motion, the village doesn't move with the music.
 - **Music waits for you.** The song loads only after you press play.
 

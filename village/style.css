@@ -33,8 +33,12 @@ img{display:block;width:100%;max-width:760px;height:auto;border-radius:10px;marg
 /* Text version: also what remains without WebGL */
 main{max-width:860px;margin:auto;padding:24px max(16px,4vw) 80px}.stop{padding:26px 0}#gh,#li{border-top:3px solid;margin-top:26px;padding-top:26px}h2.flat{font-size:44px}#view,#track{display:none}#gh .stop h2,#li .stop h2{font-size:27px}
 
+/* The menu floats over the text here, so it needs an edge */
+html:not(.deep) nav{box-shadow:0 0 0 1px light-dark(#2b123026,#eef4ee33),0 4px 18px #0b1c2438}
+#postcard img{max-width:none;margin:22px 0 0}
+
 /* 3D version: one fixed world, one card at a time */
-.deep #track{display:block}.deep .flat{display:none}
+.deep #track{display:block}.deep .flat,html:not(.deep) .deeponly{display:none}
 html:not(.deep) #cross{display:none}
 .deep #view{display:block;position:fixed;inset:0;height:100lvh;background:linear-gradient(var(--skyTop),var(--skyLow) 58%);overflow:hidden}
 .deep .name{padding:0 16px;border-radius:22px;background:var(--card)}.deep header{position:fixed;left:0;right:0;background:none;pointer-events:none}.deep header>*{pointer-events:auto}
@@ -42,7 +46,7 @@ html:not(.deep) #cross{display:none}
 .deep .stop{position:absolute;left:max(16px,3vw);top:50%;translate:0 -46%;width:min(430px,36vw);padding:22px 26px;border-radius:18px;background:var(--card);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 /* A caption in the corner; .all opens the whole text */
 .deep .stop:not(#village){top:auto;translate:none;bottom:calc(100lvh - 100svh + 16px);width:min(340px,30vw);padding:14px 18px}.deep .stop:not(#village,.all) h2{font-size:23px}.deep .stop:not(#village,.all) p{margin:5px 0;font-size:16px;line-height:1.35}
-.deep .stop:not(#village,.all) :is(.did,.tech,pre,.links,ol,.link,.small),.deep :is(#health,#about,#contact,#songs):not(.all) p{display:none}.deep .stop:not(.all) .btn{margin-top:8px;min-height:44px}
+.deep .stop:not(#village,.all) :is(.did,.tech,pre,.links,ol,.link,.small),.deep :is(#health,#about,#contact,#songs):not(.all) p:not(.key){display:none}.deep .stop:not(.all) .btn{margin-top:8px;min-height:44px}
 .deep .stop.all{width:min(460px,42vw);max-height:calc(100svh - 96px);overflow-y:auto;scrollbar-width:thin;padding:20px 24px}.deep .more{display:block}.more span:last-child,.all .more span:first-child{display:none}.all .more span:last-child{display:inline}
 @media(min-width:821px) and (max-height:620px){.deep .stop:not(#village){max-height:calc(100svh - 150px);overflow-y:auto}}
 .tabs{display:none}.deep .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}.tabs button{min-height:36px;padding:0 11px;border:0;border-radius:18px;background:light-dark(#efe6da,#1d4652);font-size:15px;font-weight:700}.tabs [aria-pressed=true]{background:#7b1e2b;color:#fff}

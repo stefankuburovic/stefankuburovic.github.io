@@ -53,7 +53,7 @@ export function buildSites(kit) {
 
   // BMOFFICE24 in numbers, on signs along the road
   const bm = stopX(stops.findIndex(s => s.id === 'bmoffice'));
-  [['133 → 0', 0xc4392f], ['3.7 → 3.0 MB', 0x2f6fae], ['Vitest 313', 0x2f7a4a], ['NgRx 0', 0x5a1f52]].forEach(([t, c], i) => { place('li-bmoffice', bm - 3.9 + i * 2.6, ROAD_Z + 2.5); for (const s of [-0.8, 0.8]) add(cyl(0.05, 0.06, 1.1, 6), 0x5a656b, s, 0.5, 0); add(box(2.3, 0.78, 0.1), 0xffffff, 0, 1.25, 0); add(box(2.2, 0.68, 0.12), c, 0, 1.25, 0.01); kit.board(t, 2.1, 0.6, { bg: hex(c), fg: '#ffffff', y: 1.25, z: 0.08, size: 0.72 }); });
+  [['133 → 0', 0xc4392f], ['ESLint 163 → 0', 0x2f6fae], ['Vitest 313', 0x2f7a4a], ['NgRx 0', 0x5a1f52]].forEach(([t, c], i) => { place('li-bmoffice', bm - 3.9 + i * 2.6, ROAD_Z + 2.5); for (const s of [-0.8, 0.8]) add(cyl(0.05, 0.06, 1.1, 6), 0x5a656b, s, 0.5, 0); add(box(2.3, 0.78, 0.1), 0xffffff, 0, 1.25, 0); add(box(2.2, 0.68, 0.12), c, 0, 1.25, 0.01); kit.board(t, 2.1, 0.6, { bg: hex(c), fg: '#ffffff', y: 1.25, z: 0.08, size: 0.72 }); });
 
   // The stage. The bars are the real sound.
   place('songs', ...STAGE); add(cyl(9.5, 9.8, 0.16, 40).scale(1, 1, 0.75), 0xcdb48c, 0, 0.02, 3.2); add(box(9.4, 0.8, 4.6), 0x5a3a2a, 0, 0.45, -0.6); for (let i = 0; i < 12; i++) add(box(0.76, 0.07, 4.7), shade(0xb07b4c, 0.92 + (i % 3) * 0.08), -4.29 + i * 0.78, 0.88, -0.6); for (let i = 0; i < 3; i++) add(box(1.6, 0.26, 0.34), 0x8a5c38, 0, 0.66 - i * 0.26, 1.9 + i * 0.32);

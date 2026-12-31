@@ -98,7 +98,7 @@ function onScroll() {
 }
 addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
 
-function mode() { root.classList.toggle('deep', !flat && !!world); $('#track').style.height = `calc(${total * 100}lvh + 100svh)`; here = ''; paint(); onScroll(); }
+function mode() { root.classList.toggle('deep', !flat && !!world); $('#track').style.height = `calc(${total * 100}lvh + 100svh)`; here = ''; paint(); onScroll(); if ((flat || !world) && !$('#postcard').firstChild) $('#postcard').innerHTML = `<img src="${new URL(`flat-${season}.webp`, import.meta.url)}" width="1200" height="625" alt="">`; }
 // The loading screen: one window lights up for each part of the village that is ready.
 const panes = $$('#load .w'), frame = () => new Promise(r => { const t = setTimeout(r, 120); requestAnimationFrame(() => setTimeout(() => { clearTimeout(t); r(); }, 0)); });
 async function glow(k) { panes.forEach((e, i) => e.classList.toggle('on', k * panes.length >= i + 0.5)); $('#load').setAttribute('aria-valuenow', Math.round(k * 100)); await frame(); }
